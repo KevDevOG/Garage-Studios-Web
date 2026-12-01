@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ServiceDisplay } from "@/components/ServiceCard";
 import { getActiveServices } from "@/app/actions/services";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
-import { container, sectionY, titleH2, btnPrimaryLg, btnOutline } from "@/components/site/styles";
+import { container, sectionY, titleH2, titleSection, btnPrimaryLg, btnOutline } from "@/components/site/styles";
 import PageHeader from "@/components/site/PageHeader";
 import PriceRows, { cleanDescription, type PriceRow } from "@/components/site/PriceRows";
 import MobileBookingBar from "@/components/site/MobileBookingBar";
@@ -147,9 +147,11 @@ export default async function ServiciosPage() {
                 aria-labelledby={`cat-${key.replace(/\s+/g, "-")}`}
                 className="grid gap-6 border-t border-tinta/20 py-10 first:border-t-0 first:pt-0 lg:grid-cols-12"
               >
-                <h2 id={`cat-${key.replace(/\s+/g, "-")}`} className={`${titleH2} lg:col-span-4`}>
-                  {label}
-                </h2>
+                <div className="@container lg:col-span-4">
+                  <h2 id={`cat-${key.replace(/\s+/g, "-")}`} className={titleSection}>
+                    {label}
+                  </h2>
+                </div>
                 <div className="lg:col-span-8">
                   <PriceRows
                     rows={rows}

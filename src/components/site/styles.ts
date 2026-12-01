@@ -19,6 +19,15 @@ export const titleH1 = "font-display text-[clamp(2.75rem,8vw,6rem)] leading-[0.9
 export const titleH2 = "font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase";
 
 /** Titular pequeño (h3 de tarjetas o bloques). */
+/**
+ * Titular de sección que vive en una columna (p. ej. junto a una tabla): el
+ * tamaño es el de titleH2 pero nunca más de 14 % del ancho de su contenedor,
+ * así la palabra más larga («INSTRUMENTALES», 6,8 em) cabe siempre en la
+ * columna. El elemento padre debe llevar la clase `@container`. Si aun así no
+ * cupiera (un nombre nuevo más largo), parte la palabra con guion.
+ */
+export const titleSection =
+  "font-display text-[length:min(clamp(2.25rem,6vw,4.5rem),14cqi)] leading-[0.95] font-extrabold uppercase hyphens-auto [overflow-wrap:break-word]";
 export const titleH3 = "font-display text-2xl leading-none font-extrabold uppercase sm:text-3xl";
 
 /** Pie de foto y metadatos en mono. */
