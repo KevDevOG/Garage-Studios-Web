@@ -1,24 +1,36 @@
 import Link from "next/link";
 import Image from "next/image";
-import { MapPin, Phone, Mail } from "lucide-react";
+import { STUDIO_CONTACT, openingHoursRows } from "@/lib/studio-info";
+import { caption, container, dataLabel, eyebrow } from "@/components/site/styles";
+
+const navLinks = [
+  { href: "/", label: "Inicio" },
+  { href: "/servicios", label: "Servicios" },
+  { href: "/galeria", label: "El Estudio" },
+  { href: "/visuals", label: "Garage Visuals" },
+  { href: "/contacto", label: "Contacto" },
+  { href: "/reservas", label: "Reservar" },
+];
+
+const linkClass = "inline-flex min-h-11 items-center text-hueso transition-colors hover:text-accent";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-card-border bg-card-bg">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-3">
+    <footer className="border-t border-filete bg-card-bg">
+      <div className={`${container} grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4`}>
         {/* Marca */}
         <div>
-          <Link href="/" className="inline-block mb-4">
-            <Image 
-              src="/images/logo-sin-fondo.png" 
-              alt="Garage Studios Logo" 
-              width={200} 
-              height={70} 
+          <Link href="/" className="mb-4 inline-block">
+            <Image
+              src="/images/logo-sin-fondo.png"
+              alt="Garage Studios Logo"
+              width={200}
+              height={70}
               sizes="80px"
               className="h-14 w-auto object-contain"
             />
           </Link>
-          <p className="text-sm font-medium italic text-accent">
+          <p className={`${eyebrow} text-accent`}>
             &ldquo;Music = Life&rdquo;
           </p>
           <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -28,24 +40,12 @@ export default function Footer() {
 
         {/* Links rápidos */}
         <div>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
-            Navegación
-          </h2>
-          <nav aria-label="Pie de página">
-            <ul className="space-y-2 text-sm">
-              {[
-                { href: "/", label: "Inicio" },
-                { href: "/servicios", label: "Servicios" },
-                { href: "/galeria", label: "El Estudio" },
-                { href: "/visuals", label: "Garage Visuals" },
-                { href: "/contacto", label: "Contacto" },
-                { href: "/reservas", label: "Reservar" },
-              ].map((link) => (
+          <h2 className={`${dataLabel} text-accent`}>Navegación</h2>
+          <nav aria-label="Pie de página" className="mt-2">
+            <ul className="text-sm">
+              {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    className="inline-block py-1 text-muted transition-colors hover:text-accent"
-                  >
+                  <Link href={link.href} className={linkClass}>
                     {link.label}
                   </Link>
                 </li>
@@ -56,72 +56,93 @@ export default function Footer() {
 
         {/* Contacto */}
         <div>
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
-            Contacto
-          </h2>
-          <address className="not-italic">
-            <ul className="space-y-2 text-sm text-muted">
-              <li className="flex items-center gap-2">
-                <MapPin className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
+          <h2 className={`${dataLabel} text-accent`}>Contacto</h2>
+          <address className="mt-2 not-italic">
+            <ul className="text-sm">
+              <li>
                 <a
-                  href="https://maps.app.goo.gl/heSYXrycMkAFsBoCA"
+                  href={STUDIO_CONTACT.mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block py-1 transition-colors hover:text-accent"
+                  className={linkClass}
                 >
                   C. Drago, 35010 Las Palmas de Gran Canaria
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Phone className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                <a href="tel:+34661652638" className="inline-block py-1 transition-colors hover:text-accent">
-                  661 652 638
+              <li>
+                <a href={STUDIO_CONTACT.phoneHref} className={linkClass}>
+                  {STUDIO_CONTACT.phoneDisplay}
                 </a>
               </li>
-              <li className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                <a href="mailto:garagestudioslp@gmail.com" className="inline-block py-1 transition-colors hover:text-accent">
-                  garagestudioslp@gmail.com
+              <li>
+                <a
+                  href={STUDIO_CONTACT.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  WhatsApp<span className="sr-only"> (se abre en otra pestaña)</span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${STUDIO_CONTACT.email}`} className={`${linkClass} break-all`}>
+                  {STUDIO_CONTACT.email}
                 </a>
               </li>
             </ul>
           </address>
-          <div className="mt-4 flex gap-4 text-sm text-muted">
-            <a href="https://www.instagram.com/gstudios_lp/" target="_blank" rel="noopener noreferrer" className="inline-block py-1 transition-colors hover:text-accent">
+          <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
+            <a href={STUDIO_CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
               Instagram
             </a>
-            <a href="https://www.tiktok.com/@garage_studios" target="_blank" rel="noopener noreferrer" className="inline-block py-1 transition-colors hover:text-accent">
+            <a href={STUDIO_CONTACT.tiktok.url} target="_blank" rel="noopener noreferrer" className={linkClass}>
               TikTok
             </a>
           </div>
         </div>
+
+        {/* Horario */}
+        <div>
+          <h2 className={`${dataLabel} text-accent`}>Horario</h2>
+          <table className="mt-2 w-full font-mono text-sm text-hueso">
+            <caption className="sr-only">Horario del estudio (hora de Canarias)</caption>
+            <tbody>
+              {openingHoursRows().map((row) => (
+                <tr key={row.label} className="border-b border-filete">
+                  <th scope="row" className="py-2 pr-4 text-left font-normal">{row.label}</th>
+                  <td className="py-2 text-right">
+                    {row.open}–{row.close}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Copyright y Legal */}
-      <div className="border-t border-card-border px-4 py-6 text-xs text-muted">
-        <div className="mx-auto max-w-6xl flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="border-t border-filete py-6 text-muted">
+        <div className={`${container} flex flex-col items-center justify-between gap-4 md:flex-row`}>
           {/* Copyright (Left on desktop) */}
-          <div className="text-center md:text-left">
+          <div className={`${caption} text-center md:text-left`}>
             <span>© {new Date().getFullYear()} Garage Studios. Todos los derechos reservados.</span>
           </div>
 
           {/* Legal Links (Center on desktop) */}
-          <nav aria-label="Legal" className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            <Link href="/aviso-legal" className="inline-block py-1 transition-colors hover:text-white">Aviso Legal</Link>
-            <span className="hidden text-card-border md:inline" aria-hidden="true">|</span>
-            <Link href="/privacidad" className="inline-block py-1 transition-colors hover:text-white">Política de Privacidad</Link>
-            <span className="hidden text-card-border md:inline" aria-hidden="true">|</span>
-            <Link href="/cookies" className="inline-block py-1 transition-colors hover:text-white">Política de Cookies</Link>
+          <nav aria-label="Legal" className={`${caption} flex flex-wrap items-center justify-center gap-x-6`}>
+            <Link href="/aviso-legal" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Aviso Legal</Link>
+            <Link href="/privacidad" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Política de Privacidad</Link>
+            <Link href="/cookies" className="inline-flex min-h-11 items-center transition-colors hover:text-accent">Política de Cookies</Link>
           </nav>
 
           {/* Credit Link (Right on desktop) */}
-          <div className="text-center text-[11px] text-muted md:text-right">
+          <div className={`${caption} text-center md:text-right`}>
             Web desarrollada por{" "}
             <a
               href="https://iamkevdev.es"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block py-1 transition-colors hover:text-accent hover:underline"
+              className="inline-flex min-h-11 items-center text-hueso underline underline-offset-4 transition-colors hover:text-accent"
             >
               Kev Dev
             </a>

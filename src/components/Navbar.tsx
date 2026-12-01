@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
+import { btnPrimary, container, eyebrow } from "@/components/site/styles";
 
 const links = [
   { href: "/", label: "Inicio" },
@@ -51,8 +52,8 @@ export default function Navbar() {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-card-border bg-background/90 backdrop-blur-md">
-      <nav aria-label="Principal" className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-50 border-b border-filete bg-background">
+      <nav aria-label="Principal" className={`${container} flex items-center justify-between py-3`}>
         {/* Logos */}
         <div className="flex items-center gap-3 sm:gap-4 md:gap-6">
           <Link href="/" className="flex items-center" onClick={scrollTopIfSame("/")} aria-label="Garage Studios, inicio">
@@ -68,11 +69,11 @@ export default function Navbar() {
             />
           </Link>
 
-          <div className="mx-2 h-6 w-px bg-white/10 sm:mx-4 sm:h-8" aria-hidden="true" />
+          <div className="mx-2 h-6 w-px bg-filete sm:mx-4 sm:h-8" aria-hidden="true" />
 
           <Link
             href="/visuals"
-            className="group flex h-11 items-center justify-center gap-2 overflow-visible rounded-[2px] border border-white/15 bg-white/[0.04] px-3 transition-colors duration-200 hover:border-accent/60 hover:bg-white/[0.07] sm:h-12 sm:gap-3 sm:px-4.5 md:h-14"
+            className="group flex h-11 items-center justify-center gap-2 rounded-[2px] border border-filete bg-card-bg px-3 transition-colors duration-200 hover:border-accent sm:h-12 sm:gap-3 sm:px-4.5 md:h-14"
             onClick={scrollTopIfSame("/visuals")}
             aria-label="Garage Visuals: fotografía y videoclips"
             aria-current={isActive("/visuals") ? "page" : undefined}
@@ -84,9 +85,9 @@ export default function Navbar() {
               height={60}
               // Se muestra a 37 / 48 / 53 px de ancho (+5 % al pasar el ratón).
               sizes="(min-width: 640px) 56px, 40px"
-              className="relative z-10 h-7 w-auto origin-center object-contain opacity-85 transition-all duration-300 ease-out group-hover:opacity-100 motion-safe:group-hover:scale-105 sm:h-9 md:h-10"
+              className="h-7 w-auto object-contain sm:h-9 md:h-10"
             />
-            <span className="relative z-10 text-[10px] font-black uppercase tracking-widest text-white transition-colors duration-300 group-hover:text-amber-400 sm:text-xs md:text-sm">
+            <span className={`${eyebrow} font-bold text-hueso transition-colors group-hover:text-accent`}>
               Visuals
             </span>
           </Link>
@@ -102,7 +103,7 @@ export default function Navbar() {
               href={link.href}
               onClick={scrollTopIfSame(link.href)}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`text-sm font-black uppercase tracking-widest transition-colors hover:text-accent ${
+              className={`${eyebrow} inline-flex min-h-11 items-center font-bold transition-colors hover:text-accent ${
                 isActive(link.href) ? "text-accent" : "text-muted"
               }`}
             >
@@ -112,7 +113,7 @@ export default function Navbar() {
           <Link
             href="/reservas"
             aria-current={isActive("/reservas") ? "page" : undefined}
-            className="rounded-[2px] bg-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-black transition-colors hover:bg-ambar-hover"
+            className={btnPrimary}
           >
             Reservar
           </Link>
@@ -123,14 +124,14 @@ export default function Navbar() {
           ref={toggleRef}
           type="button"
           onClick={() => setMenuOpen((open) => !open)}
-          className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-lg lg:hidden"
+          className="flex h-11 w-11 flex-col items-center justify-center gap-1.5 rounded-[2px] lg:hidden"
           aria-label={menuOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={menuOpen}
           aria-controls={menuId}
         >
-          <span className={`block h-0.5 w-6 bg-foreground transition-transform ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-foreground transition-opacity ${menuOpen ? "opacity-0" : ""}`} />
-          <span className={`block h-0.5 w-6 bg-foreground transition-transform ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-foreground ${menuOpen ? "translate-y-2 rotate-45" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-foreground ${menuOpen ? "opacity-0" : ""}`} />
+          <span className={`block h-0.5 w-6 bg-foreground ${menuOpen ? "-translate-y-2 -rotate-45" : ""}`} />
         </button>
       </nav>
 
@@ -138,16 +139,16 @@ export default function Navbar() {
       <div
         id={menuId}
         hidden={!menuOpen}
-        className="border-t border-card-border px-4 pb-4 lg:hidden"
+        className="border-t border-filete lg:hidden"
       >
-        <nav aria-label="Principal móvil" className="flex flex-col">
+        <nav aria-label="Principal móvil" className={`${container} flex flex-col pb-4`}>
           {links.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={scrollTopIfSame(link.href)}
               aria-current={isActive(link.href) ? "page" : undefined}
-              className={`block py-3 text-sm font-black uppercase tracking-widest transition-colors hover:text-accent ${
+              className={`${eyebrow} flex min-h-12 items-center border-b border-filete font-bold transition-colors hover:text-accent ${
                 isActive(link.href) ? "text-accent" : "text-muted"
               }`}
             >
@@ -157,7 +158,7 @@ export default function Navbar() {
           <Link
             href="/reservas"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 block rounded-[2px] bg-accent px-4 py-3 text-center text-sm font-black uppercase tracking-widest text-black transition-colors hover:bg-ambar-hover"
+            className={`mt-4 ${btnPrimary}`}
           >
             Reservar
           </Link>
