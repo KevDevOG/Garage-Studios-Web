@@ -100,10 +100,8 @@ export default async function ServiciosPage() {
       <div className="bg-hueso text-tinta">
         <div className={`${container} ${sectionY} pb-28 lg:pb-24`}>
           {groups.map(({ section, services }) => {
-            let packNumber = 0;
             const rows: PriceRow[] = services.map((s) => ({
               id: s.id,
-              number: s.es_pack ? String(++packNumber).padStart(2, "0") : "—",
               name: s.nombre,
               description: cleanDescription(s.descripcion),
               duration: s.duracion_minutos ? `${s.duracion_minutos} min` : null,

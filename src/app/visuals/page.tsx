@@ -7,7 +7,7 @@ import VisualsGallery from "@/components/visuals/VisualsGallery";
 import VideoShowcase from "@/components/visuals/VideoShowcase";
 import PriceRows, { cleanDescription, type PriceRow } from "@/components/site/PriceRows";
 import MobileBookingBar from "@/components/site/MobileBookingBar";
-import { btnInk, btnOutline, btnPrimary, btnPrimaryLg, caption, eyebrow, titleH2 } from "@/components/site/styles";
+import { btnInk, btnOutline, btnPrimary, btnPrimaryLg, caption, eyebrow, titleH2, titleSection } from "@/components/site/styles";
 import heroPhoto from "../../../public/images/G VISUALS/Copia de ELAMERICANO4KT-TUCANDELA-1664.jpg";
 
 export const metadata: Metadata = {
@@ -116,11 +116,10 @@ export default async function VisualsPage() {
   // 2. Filtrar extra informativo de edición de fotografía
   const extraVisualService = mappedServices.find(s => isEdicionFoto(s.name));
 
-  // Filas de la hoja de precios: los 3 principales numerados y, si existe,
-  // la edición de fotografía como cuarta fila marcada «—».
-  const priceRows: PriceRow[] = mainVisualServices.map((s, i) => ({
+  // Filas de la hoja de precios: los 3 principales y, si existe, la edición de
+  // fotografía como cuarta fila (PriceRows las numera 01–04).
+  const priceRows: PriceRow[] = mainVisualServices.map((s) => ({
     id: s.id,
-    number: String(i + 1).padStart(2, "0"),
     name: s.name,
     description: cleanDescription(s.description),
     duration: s.duration ?? null,
@@ -130,7 +129,6 @@ export default async function VisualsPage() {
   if (extraVisualService) {
     priceRows.push({
       id: extraVisualService.id,
-      number: "—",
       name: extraVisualService.name,
       description: cleanDescription(
         `Extra disponible. ${
@@ -217,16 +215,20 @@ export default async function VisualsPage() {
 
       {/* ── 4. SERVICIOS VISUALES ───────────────────────────────────── */}
       <section aria-labelledby="visuals-servicios-title" className="border-b border-tinta/15 bg-visuals-bg text-tinta">
-        <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:py-24">
-          <p className={`${eyebrow} text-tinta-suave`}>Nuestros servicios</p>
-          <h2 id="visuals-servicios-title" className={`mt-3 ${titleH2}`}>
-            Servicios visuales
-          </h2>
-          <p className="mt-4 max-w-xl text-base leading-relaxed text-tinta-suave">
-            Una cuidada selección de nuestros servicios principales.
-          </p>
+        {/* Misma rejilla que la hoja de precios de la portada y /servicios
+            (titular en 4/12, tabla en 8/12): las columnas quedan alineadas. */}
+        <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:py-24">
+          <div className="@container lg:col-span-4">
+            <p className={`${eyebrow} text-tinta-suave`}>Nuestros servicios</p>
+            <h2 id="visuals-servicios-title" className={`mt-3 ${titleSection}`}>
+              Servicios visuales
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-tinta-suave">
+              Una cuidada selección de nuestros servicios principales.
+            </p>
+          </div>
 
-          <div className="mt-10">
+          <div className="lg:col-span-8">
             {mainVisualServices.length === 0 ? (
               <p className="border-y-2 border-tinta py-8 text-base text-tinta-suave">Catálogo visual en preparación.</p>
             ) : (

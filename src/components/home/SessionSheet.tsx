@@ -11,10 +11,8 @@ import PriceRows, { cleanDescription, formatDuration, type PriceRow } from "@/co
  * compartido con /servicios).
  */
 export default function SessionSheet({ rows, beatsFrom }: { rows: DBService[]; beatsFrom: string | null }) {
-  let packNumber = 0;
   const priceRows: PriceRow[] = rows.map((s) => ({
     id: s.id,
-    number: s.es_pack ? String(++packNumber).padStart(2, "0") : "—",
     name: s.nombre,
     description: cleanDescription(s.descripcion),
     duration: formatDuration(s.duracion_minutos),
