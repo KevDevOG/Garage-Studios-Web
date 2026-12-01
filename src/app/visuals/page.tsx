@@ -139,7 +139,8 @@ export default async function VisualsPage() {
       ),
       duration: extraVisualService.duration ?? null,
       price: extraVisualService.price,
-      reserveHref: `/reservas?servicio=${extraVisualService.id}`,
+      // Sin botón de reserva: el extra es informativo, como antes (se añade a una sesión).
+      reserveHref: null,
     });
   }
 
@@ -189,8 +190,10 @@ export default async function VisualsPage() {
                 preload
                 placeholder="blur"
                 // Foto 16:9 con object-cover: en móvil (caja 4:3) se muestra 1,33
-                // veces más ancha que la caja y en escritorio ~75 % del viewport.
-                sizes="(min-width: 1024px) 75vw, 134vw"
+                // veces más ancha que la caja; en escritorio la caja es alta (la fija
+                // la columna de texto) y la foto se ve ~1,4 veces el ancho del
+                // viewport (medido a 1024–1920 px), así que se pide el máximo.
+                sizes="(min-width: 1024px) 100vw, 134vw"
                 className="object-cover object-[40%_50%]"
               />
             </div>

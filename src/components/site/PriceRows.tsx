@@ -12,8 +12,8 @@ export interface PriceRow {
   duration: string | null;
   /** «58 €». */
   price: string;
-  /** Normalmente /reservas?servicio=<id>. */
-  reserveHref: string;
+  /** Normalmente /reservas?servicio=<id>. null = fila informativa, sin botón. */
+  reserveHref: string | null;
 }
 
 /**
@@ -57,9 +57,11 @@ export default function PriceRows({
               <td className="py-4 pr-3 font-mono text-sm whitespace-nowrap">{r.duration ?? "—"}</td>
               <td className="py-4 pr-3 text-right font-mono text-xl font-bold whitespace-nowrap">{r.price}</td>
               <td className="py-4 text-right">
-                <Link href={r.reserveHref} aria-label={`Reservar ${r.name}`} className={btnInkSm}>
-                  Reservar
-                </Link>
+                {r.reserveHref && (
+                  <Link href={r.reserveHref} aria-label={`Reservar ${r.name}`} className={btnInkSm}>
+                    Reservar
+                  </Link>
+                )}
               </td>
             </tr>
           ))}
@@ -80,9 +82,11 @@ export default function PriceRows({
             </p>
             <div className="mt-3 flex items-center justify-between pl-9">
               <span className="font-mono text-xl font-bold">{r.price}</span>
-              <Link href={r.reserveHref} aria-label={`Reservar ${r.name}`} className={btnInkSm}>
-                Reservar
-              </Link>
+              {r.reserveHref && (
+                <Link href={r.reserveHref} aria-label={`Reservar ${r.name}`} className={btnInkSm}>
+                  Reservar
+                </Link>
+              )}
             </div>
           </li>
         ))}

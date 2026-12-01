@@ -177,8 +177,9 @@ body {
   outline-color: var(--tinta);
 }
 /* …pero una sección oscura dentro de una zona clara vuelve al ámbar
-   (p. ej. el hero negro de /visuals dentro de su envoltorio claro). */
-:where(.bg-hueso, .bg-visuals-bg) :where(.bg-\[\#050505\], .bg-card-bg) :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+   (p. ej. el hero negro de /visuals dentro de su envoltorio claro, la barra
+   fija de móvil o el visor de fotos, con bg-[#050505]/95). */
+:where(.bg-hueso, .bg-visuals-bg) :where([class*="bg-[#050505]"], .bg-card-bg) :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
   outline-color: var(--accent);
 }
 

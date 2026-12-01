@@ -85,7 +85,7 @@ export default async function ReservasPage() {
                   <div>
                     <dt className={`${dataLabel} text-tinta-suave`}>Teléfono</dt>
                     <dd>
-                      <a href={STUDIO_CONTACT.phoneHref} className="font-mono text-sm text-tinta underline underline-offset-4 hover:no-underline">
+                      <a href={STUDIO_CONTACT.phoneHref} className="inline-flex min-h-11 items-center font-mono text-sm text-tinta underline underline-offset-4 hover:no-underline">
                         {STUDIO_CONTACT.phoneDisplay}
                       </a>
                     </dd>
@@ -97,7 +97,7 @@ export default async function ReservasPage() {
                         href={STUDIO_CONTACT.whatsappHref}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-mono text-sm text-tinta underline underline-offset-4 hover:no-underline"
+                        className="inline-flex min-h-11 items-center font-mono text-sm text-tinta underline underline-offset-4 hover:no-underline"
                       >
                         {STUDIO_CONTACT.phoneDisplay}
                         <span className="sr-only"> (se abre en otra pestaña)</span>
