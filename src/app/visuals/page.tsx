@@ -7,6 +7,7 @@ import VisualsGallery from "@/components/visuals/VisualsGallery";
 import VideoShowcase from "@/components/visuals/VideoShowcase";
 import PriceRows, { cleanDescription, type PriceRow } from "@/components/site/PriceRows";
 import MobileBookingBar from "@/components/site/MobileBookingBar";
+import { serviceDurationLabel } from "@/lib/service-catalog";
 import { btnInk, btnOutline, btnPrimary, btnPrimaryLg, caption, eyebrow, titleH2, titleSection } from "@/components/site/styles";
 import heroPhoto from "../../../public/images/G VISUALS/Copia de ELAMERICANO4KT-TUCANDELA-1664.jpg";
 
@@ -118,11 +119,16 @@ export default async function VisualsPage() {
 
   // Filas de la hoja de precios: los 3 principales y, si existe, la edición de
   // fotografía como cuarta fila (PriceRows las numera 01–04).
+  // Duración con el criterio único del catálogo («—» si no es por tiempo).
+  const durationOf = (id: string) => {
+    const s = dbServices.find((d) => d.id === id);
+    return s ? serviceDurationLabel(s) : null;
+  };
   const priceRows: PriceRow[] = mainVisualServices.map((s) => ({
     id: s.id,
     name: s.name,
     description: cleanDescription(s.description),
-    duration: s.duration ?? null,
+    duration: durationOf(s.id),
     price: s.price,
     reserveHref: `/reservas?servicio=${s.id}`,
   }));
@@ -135,7 +141,7 @@ export default async function VisualsPage() {
           extraVisualService.description || "Añade edición y procesado digital profesional a tus tomas fotográficas."
         }`,
       ),
-      duration: extraVisualService.duration ?? null,
+      duration: durationOf(extraVisualService.id),
       price: extraVisualService.price,
       // Sin botón de reserva: el extra es informativo, como antes (se añade a una sesión).
       reserveHref: null,

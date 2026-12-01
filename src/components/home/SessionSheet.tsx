@@ -3,7 +3,8 @@ import type { DBService } from "@/app/actions/services";
 import { formatServicePrice } from "@/lib/home-catalog";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
 import { eyebrow, titleH2 } from "@/components/site/styles";
-import PriceRows, { cleanDescription, formatDuration, type PriceRow } from "@/components/site/PriceRows";
+import PriceRows, { cleanDescription, type PriceRow } from "@/components/site/PriceRows";
+import { serviceDurationLabel } from "@/lib/service-catalog";
 
 /**
  * «Hoja de sesión»: precios de la sala en papel hueso. Nombres, descripciones,
@@ -15,7 +16,7 @@ export default function SessionSheet({ rows, beatsFrom }: { rows: DBService[]; b
     id: s.id,
     name: s.nombre,
     description: cleanDescription(s.descripcion),
-    duration: formatDuration(s.duracion_minutos),
+    duration: serviceDurationLabel(s),
     price: formatServicePrice(s.precio),
     reserveHref: `/reservas?servicio=${s.id}`,
   }));

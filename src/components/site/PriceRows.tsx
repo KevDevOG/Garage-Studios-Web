@@ -6,7 +6,7 @@ export interface PriceRow {
   id: string;
   name: string;
   description: string;
-  /** «60 min» o null si el servicio no tiene duración. */
+  /** «60 min», o null (se muestra «—») si no es por tiempo: serviceDurationLabel() en src/lib/service-catalog.ts. */
   duration: string | null;
   /** «58 €». */
   price: string;
@@ -113,9 +113,4 @@ export default function PriceRows({
 /** Quita el punto final de una descripción de la BD. */
 export function cleanDescription(text: string | null | undefined): string {
   return (text ?? "").trim().replace(/\.$/, "");
-}
-
-/** «60 min» o null. */
-export function formatDuration(minutes: number | null | undefined): string | null {
-  return minutes && minutes > 0 ? `${minutes} min` : null;
 }

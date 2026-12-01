@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getActiveServices } from "@/app/actions/services";
-import { groupServicesBySection } from "@/lib/service-catalog";
+import { groupServicesBySection, serviceDurationLabel } from "@/lib/service-catalog";
 import { formatServicePrice } from "@/lib/home-catalog";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
 import { container, sectionY, titleH2, titleSection, btnPrimaryLg, btnOutline } from "@/components/site/styles";
@@ -104,7 +104,7 @@ export default async function ServiciosPage() {
               id: s.id,
               name: s.nombre,
               description: cleanDescription(s.descripcion),
-              duration: s.duracion_minutos ? `${s.duracion_minutos} min` : null,
+              duration: serviceDurationLabel(s),
               price: formatServicePrice(s.precio),
               reserveHref: `/reservas?servicio=${s.id}`,
             }));
