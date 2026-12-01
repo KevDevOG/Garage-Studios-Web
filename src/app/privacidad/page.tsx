@@ -3,6 +3,7 @@ import PageHeader from "@/components/site/PageHeader";
 import { container, sectionY } from "@/components/site/styles";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacidad" },
   title: "Política de Privacidad | Garage Studios",
   description: "Información sobre cómo Garage Studios trata tus datos personales.",
 };

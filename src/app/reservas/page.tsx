@@ -14,6 +14,7 @@ const STEPS = [
 ];
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/reservas" },
   title: "Reservas y Sesiones en el Estudio de Grabación | Garage Studios",
   description:
     "Reserva tu sesión de grabación, producción musical, o mezcla y masterización en Las Palmas online. Elige tu fecha y hora en Garage Studios.",

@@ -3,6 +3,7 @@ import PageHeader from "@/components/site/PageHeader";
 import { container, sectionY } from "@/components/site/styles";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/cookies" },
   title: "Política de Cookies | Garage Studios",
   description: "Información sobre el uso de cookies en Garage Studios.",
 };

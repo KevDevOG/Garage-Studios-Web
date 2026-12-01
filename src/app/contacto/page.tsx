@@ -5,6 +5,7 @@ import { STUDIO_CONTACT } from "@/lib/studio-info";
 import { btnOutline, btnPrimaryLg, container, sectionY } from "@/components/site/styles";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contacto" },
   title: "Contacto con tu Estudio de Grabación en Las Palmas | Garage Studios",
   description:
     "¿Listo para grabar o producir tus canciones? Contacta con Garage Studios, tu estudio musical en Las Palmas de Gran Canaria. Escríbenos o visítanos hoy mismo.",

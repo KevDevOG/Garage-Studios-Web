@@ -10,6 +10,7 @@ import PriceRows, { cleanDescription, type PriceRow } from "@/components/site/Pr
 import MobileBookingBar from "@/components/site/MobileBookingBar";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/servicios" },
   title: "Servicios de Grabación y Producción Musical en Las Palmas | Garage Studios",
   description:
     "Descubre nuestros servicios profesionales de estudio de grabación en Las Palmas: grabación de voz, producción musical, mezcla y masterización, y videoclips de calidad.",

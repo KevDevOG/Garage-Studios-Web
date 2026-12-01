@@ -19,6 +19,7 @@ import HomeContact from "@/components/home/HomeContact";
 import MobileBookingBar from "@/components/site/MobileBookingBar";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/" },
   title: "Estudio de Grabación y Producción Musical en Las Palmas | Garage Studios",
   description:
     "Garage Studios: tu estudio musical en Las Palmas de Gran Canaria. Grabación profesional, producción musical, mezcla y masterización, y videoclips de alta calidad.",

@@ -3,6 +3,7 @@ import PageHeader from "@/components/site/PageHeader";
 import { container, sectionY } from "@/components/site/styles";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/aviso-legal" },
   title: "Aviso Legal | Garage Studios",
   description: "Aviso legal e información sobre el titular de Garage Studios.",
 };

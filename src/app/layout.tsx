@@ -52,7 +52,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://garagestudios.es"),
   title: "Estudio de Grabación y Producción Musical en Las Palmas | Garage Studios",
   applicationName: "Garage Studios",
-  alternates: { canonical: "/" },
   description:
     "Garage Studios: tu estudio musical en Las Palmas de Gran Canaria. Grabación profesional, producción musical, mezcla, masterización y videoclips de alta calidad.",
   keywords: [
