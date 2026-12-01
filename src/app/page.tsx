@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import { getActiveServices } from "@/app/actions/services";
 import {
-  HOURLY_SERVICE_NAME,
-  VISUALS_TEASER_NAMES,
-  findServiceByName,
+  HOME_SERVICE_IDS,
+  findServiceById,
   formatServicePrice,
   minPriceInCategory,
-  selectByNames,
   selectSessionSheet,
+  selectVisualsTeaser,
 } from "@/lib/home-catalog";
 import ScheduleStrip from "@/components/home/ScheduleStrip";
 import HomeHero from "@/components/home/HomeHero";
@@ -63,7 +62,7 @@ const HERO_CTA_ID = "hero-cta";
 export default async function HomePage() {
   const services = await getActiveServices();
 
-  const hourly = findServiceByName(services, HOURLY_SERVICE_NAME);
+  const hourly = findServiceById(services, HOME_SERVICE_IDS.hourly);
   const hourlyPrice = hourly ? formatServicePrice(hourly.precio) : null;
   const beatsMin = minPriceInCategory(services, "Beats");
 
@@ -74,7 +73,7 @@ export default async function HomePage() {
       <SessionSheet rows={selectSessionSheet(services)} beatsFrom={beatsMin !== null ? formatServicePrice(beatsMin) : null} />
       <ProductionsSection />
       <StudioRoom />
-      <VisualsTeaser rows={selectByNames(services, VISUALS_TEASER_NAMES)} />
+      <VisualsTeaser rows={selectVisualsTeaser(services)} />
       <FAQ />
       <HomeContact />
       <MobileBookingBar heroCtaId={HERO_CTA_ID} hourlyPrice={hourlyPrice} />

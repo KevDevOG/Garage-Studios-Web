@@ -7,12 +7,11 @@ import {
   openingHoursJsonLd,
 } from "@/lib/studio-info";
 import {
-  SESSION_SHEET_NAMES,
-  VISUALS_TEASER_NAMES,
-  HOURLY_SERVICE_NAME,
-  selectByNames,
+  HOME_SERVICE_IDS,
+  selectByIds,
   selectSessionSheet,
-  findServiceByName,
+  selectVisualsTeaser,
+  findServiceById,
   minPriceInCategory,
   formatServicePrice,
 } from "@/lib/home-catalog";
@@ -72,70 +71,70 @@ describe("studio-info: horario derivado de STUDIO_HOURS", () => {
   });
 });
 
-describe("home-catalog: hoja de sesión", () => {
+describe("home-catalog: selección por id (no por nombre)", () => {
+  const ids = HOME_SERVICE_IDS;
+  // Ids reales de producción; el orden de la BD es distinto al de la hoja.
   const catalog = [
-    service({ nombre: "Licencia básica", categoria: "Beats", precio: 30 }),
-    service({ nombre: "Hora extra en pack canción + producción", precio: 10 }),
-    service({ nombre: "3 canciones + producción", precio: 150, duracion_minutos: 120, es_pack: true }),
-    service({ nombre: "Grabación por hora", precio: "20" }),
-    service({ nombre: "1 canción + producción", precio: 58, es_pack: true }),
-    service({ nombre: "Licencia premium", categoria: "Beats", precio: 50 }),
+    service({ id: "beats-1", nombre: "Beat licencia básica", categoria: "Beats", precio: 30 }),
+    service({ id: ids.extraHour, nombre: "Hora extra en pack canción + producción", precio: 10 }),
+    service({ id: ids.pack3, nombre: "3 canciones + producción", precio: 150, duracion_minutos: 120, es_pack: true }),
+    service({ id: ids.hourly, nombre: "Grabación por hora", precio: "20" }),
+    service({ id: ids.pack1, nombre: "1 canción + producción", precio: 58, es_pack: true }),
+    service({ id: "beats-2", nombre: "Beat licencia exclusiva", categoria: "Beats", precio: 80 }),
+    service({ id: ids.videoEdit, nombre: "Edición de videoclip", categoria: "Videoclips", precio: 75 }),
+    service({ id: ids.photos2h, nombre: "Sesión de fotos 2 horas", categoria: "Fotografía", precio: 50 }),
+    service({ id: ids.videoShoot, nombre: "Grabación de videoclip", categoria: "Videoclips", precio: 90 }),
   ];
 
-  it("ordena las filas según la hoja, no según la BD, y omite las que faltan", () => {
-    const rows = selectSessionSheet(catalog);
+  it("ordena las filas de la hoja según la portada y omite las que no están activas", () => {
     assert.deepEqual(
-      rows.map((r) => r.nombre),
-      [
-        "1 canción + producción",
-        "3 canciones + producción",
-        "Grabación por hora",
-        "Hora extra en pack canción + producción",
-      ],
+      selectSessionSheet(catalog).map((r) => r.id),
+      [ids.pack1, ids.pack3, ids.hourly, ids.extraHour],
     );
-    assert.equal(SESSION_SHEET_NAMES.length, 5);
+  });
+
+  it("renombrar un servicio en el panel NO hace desaparecer su fila (hoja, Visuals y precio por hora)", () => {
+    const renamed = catalog.map((s) => ({ ...s, nombre: `${s.nombre} (nuevo nombre)` }));
+    const sheet = selectSessionSheet(renamed);
+    assert.equal(sheet.length, 4);
+    assert.ok(sheet.every((s) => s.nombre.endsWith("(nuevo nombre)")), "debe mostrar el nombre nuevo");
+
+    const visuals = selectVisualsTeaser(renamed);
+    assert.deepEqual(visuals.map((s) => s.id), [ids.photos2h, ids.videoShoot, ids.videoEdit]);
+
+    assert.equal(findServiceById(renamed, ids.hourly)?.precio, "20");
   });
 
   it("selecciona los servicios de Visuals en el orden de la portada", () => {
-    const visuals = [
-      service({ nombre: "Edición de videoclip", categoria: "Videoclips", precio: 75 }),
-      service({ nombre: "Sesión de fotos 1 hora", categoria: "Fotografía", precio: 30 }),
-      service({ nombre: "Sesión de fotos 2 horas", categoria: "Fotografía", precio: 50 }),
-      service({ nombre: "Grabación de videoclip", categoria: "Videoclips", precio: 90 }),
-    ];
     assert.deepEqual(
-      selectByNames(visuals, VISUALS_TEASER_NAMES).map((s) => s.nombre),
+      selectVisualsTeaser(catalog).map((s) => s.nombre),
       ["Sesión de fotos 2 horas", "Grabación de videoclip", "Edición de videoclip"],
     );
-    assert.deepEqual(selectByNames([], VISUALS_TEASER_NAMES), []);
+    assert.deepEqual(selectVisualsTeaser([]), []);
   });
 
-  it("los nombres de la portada coinciden con los del catálogo de servicios (migración 009)", () => {
-    // Si se renombra un servicio en el panel, su fila desaparece de la portada:
-    // esta prueba deja constancia de los nombres de los que depende.
-    const catalogNames = [
-      "1 canción + producción",
-      "2 canciones + producción",
-      "3 canciones + producción",
-      "Grabación por hora",
-      "Hora extra en pack canción + producción",
-      "Sesión de fotos 2 horas",
-      "Grabación de videoclip",
-      "Edición de videoclip",
-    ];
-    for (const name of [...SESSION_SHEET_NAMES, ...VISUALS_TEASER_NAMES, HOURLY_SERVICE_NAME]) {
-      assert.ok(catalogNames.includes(name), `nombre desconocido: ${name}`);
-    }
+  it("los ids configurados son UUID distintos", () => {
+    const all = Object.values(ids);
+    assert.equal(new Set(all).size, all.length);
+    for (const id of all) assert.match(id, /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
   });
 
-  it("encuentra servicios por nombre exacto", () => {
-    assert.equal(findServiceByName(catalog, "Grabación por hora")?.precio, "20");
-    assert.equal(findServiceByName(catalog, "No existe"), undefined);
+  it("selectByIds ignora ids desconocidos y conserva el orden pedido", () => {
+    assert.deepEqual(
+      selectByIds(catalog, [ids.hourly, "no-existe", ids.pack1]).map((s) => s.id),
+      [ids.hourly, ids.pack1],
+    );
+  });
+
+  it("encuentra servicios por id", () => {
+    assert.equal(findServiceById(catalog, ids.hourly)?.nombre, "Grabación por hora");
+    assert.equal(findServiceById(catalog, "no-existe"), undefined);
   });
 
   it("calcula el precio mínimo de una categoría (precios en texto o número)", () => {
     assert.equal(minPriceInCategory(catalog, "Beats"), 30);
-    assert.equal(minPriceInCategory(catalog, "Fotografía"), null);
+    assert.equal(minPriceInCategory(catalog, "Fotografía"), 50);
+    assert.equal(minPriceInCategory(catalog, "Categoría inexistente"), null);
   });
 
   it("formatea precios sin céntimos y con céntimos cuando los hay", () => {
