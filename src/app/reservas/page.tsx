@@ -62,8 +62,12 @@ export default async function ReservasPage() {
         <div className={`${container} ${sectionY}`}>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-7">
-              {/* Formulario con Suspense para useSearchParams */}
-              <Suspense fallback={<div className="text-center text-muted">Cargando formulario...</div>}>
+              {/* Formulario con Suspense para useSearchParams. El aviso de carga
+                  reserva el alto del formulario (908–1015 px medidos) para que el
+                  lateral no salte al hidratarse (CLS en móvil). */}
+              <Suspense
+                fallback={<div className="min-h-[960px] text-center text-muted sm:min-h-[900px]">Cargando formulario...</div>}
+              >
                 <ReservationForm servicesList={servicesList} />
               </Suspense>
             </div>

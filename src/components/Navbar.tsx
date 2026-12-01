@@ -60,8 +60,8 @@ export default function Navbar() {
             <Image
               src="/images/logo-sin-fondo.png"
               alt="Garage Studios"
-              width={200}
-              height={60}
+              width={1024}
+              height={731}
               // Se muestra a 45 / 56 / 78 px de ancho (h-8 / sm:h-10 / md:h-14).
               sizes="(min-width: 768px) 80px, (min-width: 640px) 60px, 48px"
               className="h-8 w-auto object-contain sm:h-10 md:h-14"
@@ -81,8 +81,8 @@ export default function Navbar() {
             <Image
               src="/images/visuals_logo.png"
               alt=""
-              width={180}
-              height={60}
+              width={900}
+              height={681}
               // Se muestra a 37 / 48 / 53 px de ancho (+5 % al pasar el ratón).
               sizes="(min-width: 640px) 56px, 40px"
               className="h-7 w-auto object-contain sm:h-9 md:h-10"

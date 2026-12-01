@@ -154,8 +154,10 @@ export default async function VisualsPage() {
             <Image
               src="/images/visuals_logo.png"
               alt="Garage Visuals"
-              width={1000}
-              height={400}
+              // Medidas reales del PNG: reservan el alto correcto y evitan el salto
+              // de maquetación al cargar (con 1000×400 se reservaba la mitad).
+              width={900}
+              height={681}
               // Ancho real mostrado: 280 px en móvil y 360 px desde 640 px.
               sizes="(min-width: 640px) 360px, 280px"
               className="h-auto w-full max-w-[280px] object-contain object-left sm:max-w-[360px]"

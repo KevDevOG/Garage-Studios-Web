@@ -24,8 +24,8 @@ export default function Footer() {
             <Image
               src="/images/logo-sin-fondo.png"
               alt="Garage Studios Logo"
-              width={200}
-              height={70}
+              width={1024}
+              height={731}
               sizes="80px"
               className="h-14 w-auto object-contain"
             />
