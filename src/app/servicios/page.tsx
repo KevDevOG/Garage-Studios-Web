@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import type { ServiceDisplay } from "@/components/ServiceCard";
 import { getActiveServices } from "@/app/actions/services";
+import { groupServicesBySection } from "@/lib/service-catalog";
+import { formatServicePrice } from "@/lib/home-catalog";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
 import { container, sectionY, titleH2, titleSection, btnPrimaryLg, btnOutline } from "@/components/site/styles";
 import PageHeader from "@/components/site/PageHeader";
@@ -42,16 +43,6 @@ export const metadata: Metadata = {
 // Estática con revalidación horaria; el panel invalida la ruta al editar servicios.
 export const revalidate = 3600;
 
-// Definición de categorías: orden y título visual
-const CATEGORIES = [
-  { key: "Grabación",    label: "Grabación & Producción" },
-  { key: "Beats",        label: "Beats / Instrumentales" },
-  { key: "Packs Sonido", label: "Packs de Sonido" },
-  { key: "Fotografía",   label: "Fotografía" },
-  { key: "Videoclips",   label: "Videoclips" },
-  { key: "Packs",        label: "Packs Especiales" },
-];
-
 const INTRO =
   "Servicios profesionales de grabación de voz e instrumentos, producción musical, creación de beats, mezcla, masterización y videoclips en Las Palmas. Todo lo que tu música necesita.";
 
@@ -70,21 +61,7 @@ const headerActions = (
 export default async function ServiciosPage() {
   const dbServices = await getActiveServices();
 
-  // Mapear de la base de datos al formato visual del componente ServiceCard
-  const mappedServices: ServiceDisplay[] = dbServices.map(s => ({
-    id: s.id,
-    name: s.nombre,
-    description: s.descripcion,
-    price: s.precio + " €",
-    duration: s.duracion_minutos ? s.duracion_minutos + " min" : undefined,
-    icon: s.icono,
-    iconUrl: s.icono_url,
-    category: s.categoria,
-    subcategory: s.subcategoria,
-    isPack: s.es_pack,
-  }));
-
-  if (mappedServices.length === 0) {
+  if (dbServices.length === 0) {
     return (
       <>
         <PageHeader eyebrow="Catálogo" title="Servicios" intro={INTRO} actions={headerActions} />
@@ -112,8 +89,9 @@ export default async function ServiciosPage() {
     );
   }
 
-  const getByCategory = (cat: string) =>
-    mappedServices.filter(s => s.category === cat);
+  // Todos los servicios activos, agrupados por sección (src/lib/service-catalog.ts):
+  // las categorías sin sección propia van a «Otros servicios».
+  const groups = groupServicesBySection(dbServices);
 
   return (
     <>
@@ -121,34 +99,27 @@ export default async function ServiciosPage() {
 
       <div className="bg-hueso text-tinta">
         <div className={`${container} ${sectionY} pb-28 lg:pb-24`}>
-          {/* Una sección por cada categoría oficial */}
-          {CATEGORIES.map(({ key, label }) => {
-            const items = getByCategory(key);
-            if (items.length === 0) return null;
-
-            // Packs primero, después los servicios individuales
-            const packs   = items.filter(s => s.isPack);
-            const singles = items.filter(s => !s.isPack);
-
+          {groups.map(({ section, services }) => {
             let packNumber = 0;
-            const rows: PriceRow[] = [...packs, ...singles].map(s => ({
+            const rows: PriceRow[] = services.map((s) => ({
               id: s.id,
-              number: s.isPack ? String(++packNumber).padStart(2, "0") : "—",
-              name: s.name,
-              description: cleanDescription(s.description),
-              duration: s.duration ?? null,
-              price: s.price,
+              number: s.es_pack ? String(++packNumber).padStart(2, "0") : "—",
+              name: s.nombre,
+              description: cleanDescription(s.descripcion),
+              duration: s.duracion_minutos ? `${s.duracion_minutos} min` : null,
+              price: formatServicePrice(s.precio),
               reserveHref: `/reservas?servicio=${s.id}`,
             }));
+            const label = section.label;
 
             return (
               <section
-                key={key}
-                aria-labelledby={`cat-${key.replace(/\s+/g, "-")}`}
+                key={section.id}
+                aria-labelledby={`cat-${section.id}`}
                 className="grid gap-6 border-t border-tinta/20 py-10 first:border-t-0 first:pt-0 lg:grid-cols-12"
               >
                 <div className="@container lg:col-span-4">
-                  <h2 id={`cat-${key.replace(/\s+/g, "-")}`} className={titleSection}>
+                  <h2 id={`cat-${section.id}`} className={titleSection}>
                     {label}
                   </h2>
                 </div>
