@@ -2,25 +2,25 @@ import Link from "next/link";
 import type { DBService } from "@/app/actions/services";
 import { formatServicePrice } from "@/lib/home-catalog";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
-import { btnInkSm, eyebrow, titleH2 } from "@/components/site/styles";
-
-function clean(text: string | null | undefined): string {
-  return (text ?? "").trim().replace(/\.$/, "");
-}
-
-function duration(minutes: number | null | undefined): string | null {
-  return minutes && minutes > 0 ? `${minutes} min` : null;
-}
+import { eyebrow, titleH2 } from "@/components/site/styles";
+import PriceRows, { cleanDescription, formatDuration, type PriceRow } from "@/components/site/PriceRows";
 
 /**
  * «Hoja de sesión»: precios de la sala en papel hueso. Nombres, descripciones,
- * duraciones y precios salen de la BD; aquí solo se maqueta.
- * En escritorio es una tabla real; en móvil, una lista apilada (la tabla
- * queda oculta con display:none, así que no se duplica para lectores).
+ * duraciones y precios salen de la BD; aquí solo se maqueta (filas en PriceRows,
+ * compartido con /servicios).
  */
 export default function SessionSheet({ rows, beatsFrom }: { rows: DBService[]; beatsFrom: string | null }) {
   let packNumber = 0;
-  const numbered = rows.map((s) => ({ s, number: s.es_pack ? String(++packNumber).padStart(2, "0") : "—" }));
+  const priceRows: PriceRow[] = rows.map((s) => ({
+    id: s.id,
+    number: s.es_pack ? String(++packNumber).padStart(2, "0") : "—",
+    name: s.nombre,
+    description: cleanDescription(s.descripcion),
+    duration: formatDuration(s.duracion_minutos),
+    price: formatServicePrice(s.precio),
+    reserveHref: `/reservas?servicio=${s.id}`,
+  }));
 
   return (
     <section id="precios" aria-labelledby="precios-title" className="scroll-mt-24 bg-hueso text-tinta">
@@ -53,68 +53,7 @@ export default function SessionSheet({ rows, beatsFrom }: { rows: DBService[]; b
               .
             </p>
           ) : (
-            <>
-              {/* Escritorio: tabla */}
-              <table className="hidden w-full border-collapse text-left md:table">
-                <caption className="sr-only">Precios y duración de los servicios de grabación</caption>
-                <thead>
-                  <tr className="border-b-2 border-tinta font-mono text-[11px] uppercase tracking-[0.08em] text-tinta-suave">
-                    <th scope="col" className="py-3 pr-3 font-medium">N.º</th>
-                    <th scope="col" className="py-3 pr-3 font-medium">Pack</th>
-                    <th scope="col" className="py-3 pr-3 font-medium">Incluye</th>
-                    <th scope="col" className="py-3 pr-3 font-medium">Duración</th>
-                    <th scope="col" className="py-3 pr-3 text-right font-medium">Precio</th>
-                    <th scope="col" className="py-3 font-medium"><span className="sr-only">Reserva</span></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {numbered.map(({ s, number }) => (
-                    <tr key={s.id} className="border-b border-tinta/20 transition-colors duration-100 hover:bg-[#e2dac7]">
-                      <td className="py-4 pr-3 font-mono text-sm text-tinta-suave">{number}</td>
-                      <th scope="row" className="py-4 pr-3 text-base font-semibold">{s.nombre}</th>
-                      <td className="py-4 pr-3 text-sm text-tinta-suave">{clean(s.descripcion)}</td>
-                      <td className="py-4 pr-3 font-mono text-sm whitespace-nowrap">{duration(s.duracion_minutos) ?? "—"}</td>
-                      <td className="py-4 pr-3 text-right font-mono text-xl font-bold whitespace-nowrap">{formatServicePrice(s.precio)}</td>
-                      <td className="py-4 text-right">
-                        <Link
-                          href={`/reservas?servicio=${s.id}`}
-                          aria-label={`Reservar ${s.nombre}`}
-                          className={`${btnInkSm}`}
-                        >
-                          Reservar
-                        </Link>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-
-              {/* Móvil: lista apilada */}
-              <ul className="border-t-2 border-tinta md:hidden" aria-label="Precios y duración de los servicios de grabación">
-                {numbered.map(({ s, number }) => (
-                  <li key={s.id} className="border-b border-tinta/20 py-4">
-                    <p className="flex gap-3">
-                      <span className="font-mono text-sm text-tinta-suave">{number}</span>
-                      <span className="text-base font-semibold">{s.nombre}</span>
-                    </p>
-                    <p className="mt-1 pl-9 text-sm text-tinta-suave">
-                      {clean(s.descripcion)}
-                      {duration(s.duracion_minutos) ? ` · ${duration(s.duracion_minutos)}` : ""}
-                    </p>
-                    <div className="mt-3 flex items-center justify-between pl-9">
-                      <span className="font-mono text-xl font-bold">{formatServicePrice(s.precio)}</span>
-                      <Link
-                        href={`/reservas?servicio=${s.id}`}
-                        aria-label={`Reservar ${s.nombre}`}
-                        className="inline-flex min-h-11 items-center rounded-[2px] bg-tinta px-4 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-hueso"
-                      >
-                        Reservar
-                      </Link>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </>
+            <PriceRows rows={priceRows} caption="Precios y duración de los servicios de grabación" />
           )}
 
           <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

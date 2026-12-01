@@ -1,6 +1,12 @@
 import type { Metadata } from "next";
-import ServiceCard, { type ServiceDisplay } from "@/components/ServiceCard";
+import Link from "next/link";
+import type { ServiceDisplay } from "@/components/ServiceCard";
 import { getActiveServices } from "@/app/actions/services";
+import { STUDIO_CONTACT } from "@/lib/studio-info";
+import { container, sectionY, titleH2, btnPrimaryLg, btnOutline } from "@/components/site/styles";
+import PageHeader from "@/components/site/PageHeader";
+import PriceRows, { cleanDescription, type PriceRow } from "@/components/site/PriceRows";
+import MobileBookingBar from "@/components/site/MobileBookingBar";
 
 export const metadata: Metadata = {
   title: "Servicios de Grabación y Producción Musical en Las Palmas | Garage Studios",
@@ -33,20 +39,33 @@ export const metadata: Metadata = {
 };
 
 
-import { Mic, Music, Camera, Clapperboard, Hammer, Diamond } from "lucide-react";
-
 // Estática con revalidación horaria; el panel invalida la ruta al editar servicios.
 export const revalidate = 3600;
 
-// Definición de categorías: orden, título visual e icono decorativo
+// Definición de categorías: orden y título visual
 const CATEGORIES = [
-  { key: "Grabación",    label: "Grabación & Producción", icon: Mic },
-  { key: "Beats",        label: "Beats / Instrumentales",  icon: Music },
-  { key: "Packs Sonido", label: "Packs de Sonido",         icon: Diamond },
-  { key: "Fotografía",   label: "Fotografía",               icon: Camera },
-  { key: "Videoclips",   label: "Videoclips",               icon: Clapperboard },
-  { key: "Packs",        label: "Packs Especiales",        icon: Diamond },
+  { key: "Grabación",    label: "Grabación & Producción" },
+  { key: "Beats",        label: "Beats / Instrumentales" },
+  { key: "Packs Sonido", label: "Packs de Sonido" },
+  { key: "Fotografía",   label: "Fotografía" },
+  { key: "Videoclips",   label: "Videoclips" },
+  { key: "Packs",        label: "Packs Especiales" },
 ];
+
+const INTRO =
+  "Servicios profesionales de grabación de voz e instrumentos, producción musical, creación de beats, mezcla, masterización y videoclips en Las Palmas. Todo lo que tu música necesita.";
+
+const headerActions = (
+  <>
+    <Link id="servicios-cta" href="/reservas" className={btnPrimaryLg}>
+      Reservar sesión
+    </Link>
+    <a href={STUDIO_CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className={btnOutline}>
+      Escribir por WhatsApp
+      <span className="sr-only"> (se abre en otra pestaña)</span>
+    </a>
+  </>
+);
 
 export default async function ServiciosPage() {
   const dbServices = await getActiveServices();
@@ -67,16 +86,29 @@ export default async function ServiciosPage() {
 
   if (mappedServices.length === 0) {
     return (
-      <section className="mx-auto max-w-6xl px-4 py-32 sm:px-6 text-center">
-        <h1 className="text-3xl font-bold sm:text-4xl mb-4">Nuestros Servicios</h1>
-        <div className="inline-block rounded-2xl border border-card-border bg-card-bg p-8 shadow-lg">
-          <Hammer className="w-16 h-16 text-accent mx-auto mb-4" />
-          <h2 className="mt-4 text-xl font-semibold text-white">Estamos actualizando nuestro catálogo</h2>
-          <p className="mt-2 text-muted max-w-md mx-auto">
-            Vuelve pronto para descubrir todos los servicios, packs y promociones que estamos preparando para tu música.
-          </p>
-        </div>
-      </section>
+      <>
+        <PageHeader eyebrow="Catálogo" title="Servicios" intro={INTRO} actions={headerActions} />
+        <section aria-labelledby="catalogo-vacio" className="bg-hueso text-tinta">
+          <div className={`${container} ${sectionY} pb-28 lg:pb-24`}>
+            <h2 id="catalogo-vacio" className={titleH2}>
+              Estamos actualizando nuestro catálogo
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-tinta-suave">
+              Vuelve pronto para descubrir todos los servicios, packs y promociones que estamos preparando para tu música.
+              Mientras tanto, reserva en la{" "}
+              <Link href="/reservas" className="font-semibold text-tinta underline underline-offset-4">
+                web
+              </Link>{" "}
+              o escríbenos al{" "}
+              <a href={STUDIO_CONTACT.phoneHref} className="font-semibold text-tinta underline underline-offset-4">
+                {STUDIO_CONTACT.phoneDisplay}
+              </a>
+              .
+            </p>
+          </div>
+        </section>
+        <MobileBookingBar heroCtaId="servicios-cta" />
+      </>
     );
   }
 
@@ -84,66 +116,55 @@ export default async function ServiciosPage() {
     mappedServices.filter(s => s.category === cat);
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      {/* Encabezado */}
-      <div className="mb-24 text-center animate-fade-in">
-        <h1 className="text-4xl font-black uppercase italic tracking-tighter sm:text-6xl">
-          Nuestros <span className="text-accent">Servicios</span>
-        </h1>
-        <div className="mx-auto mt-6 h-1.5 w-24 bg-accent"></div>
-        <p className="mx-auto mt-8 max-w-2xl text-lg font-medium text-muted">
-          Servicios profesionales de grabación de voz e instrumentos, producción musical, creación de beats, mezcla, masterización y videoclips en Las Palmas. Todo lo que tu música necesita.
-        </p>
+    <>
+      <PageHeader eyebrow="Catálogo" title="Servicios" intro={INTRO} actions={headerActions} />
+
+      <div className="bg-hueso text-tinta">
+        <div className={`${container} ${sectionY} pb-28 lg:pb-24`}>
+          {/* Una sección por cada categoría oficial */}
+          {CATEGORIES.map(({ key, label }) => {
+            const items = getByCategory(key);
+            if (items.length === 0) return null;
+
+            // Packs primero, después los servicios individuales
+            const packs   = items.filter(s => s.isPack);
+            const singles = items.filter(s => !s.isPack);
+
+            let packNumber = 0;
+            const rows: PriceRow[] = [...packs, ...singles].map(s => ({
+              id: s.id,
+              number: s.isPack ? String(++packNumber).padStart(2, "0") : "—",
+              name: s.name,
+              description: cleanDescription(s.description),
+              duration: s.duration ?? null,
+              price: s.price,
+              reserveHref: `/reservas?servicio=${s.id}`,
+            }));
+
+            return (
+              <section
+                key={key}
+                aria-labelledby={`cat-${key.replace(/\s+/g, "-")}`}
+                className="grid gap-6 border-t border-tinta/20 py-10 first:border-t-0 first:pt-0 lg:grid-cols-12"
+              >
+                <h2 id={`cat-${key.replace(/\s+/g, "-")}`} className={`${titleH2} lg:col-span-4`}>
+                  {label}
+                </h2>
+                <div className="lg:col-span-8">
+                  <PriceRows
+                    rows={rows}
+                    caption={`Precios y duración: ${label}`}
+                    nameHeader="Servicio"
+                    descriptionHeader="Descripción"
+                  />
+                </div>
+              </section>
+            );
+          })}
+        </div>
       </div>
 
-      {/* Una sección por cada categoría oficial */}
-      {CATEGORIES.map(({ key, label, icon: Icon }) => {
-        const items = getByCategory(key);
-        if (items.length === 0) return null;
-
-        // Los packs se destacan con featured; el resto se muestra normal
-        const packs   = items.filter(s => s.isPack);
-        const singles = items.filter(s => !s.isPack);
-
-        return (
-          <div key={key} className="mb-20">
-            {/* Título de categoría */}
-            <h2 className="mb-10 text-3xl font-black uppercase italic tracking-tighter flex items-center gap-4">
-              <span className="flex items-center gap-2">
-                <Icon className="w-8 h-8 text-accent" />
-                {label}
-              </span>
-            </h2>
-
-            {/* Packs destacados al principio de la categoría */}
-            {packs.length > 0 && (
-              <div className="mb-10">
-                {!label.toLowerCase().includes("pack") && singles.length > 0 && (
-                  <div className="mb-8 flex items-center gap-3">
-                    <Diamond className="w-4 h-4 text-accent" />
-                    <span className="text-xs font-black uppercase tracking-[0.2em] text-accent">Packs especiales</span>
-                    <div className="h-px flex-1 bg-gradient-to-r from-accent/50 to-transparent"></div>
-                  </div>
-                )}
-                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                  {packs.map(service => (
-                    <ServiceCard key={service.id} service={service} featured={true} />
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* Servicios individuales después de los packs */}
-            {singles.length > 0 && (
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {singles.map(service => (
-                  <ServiceCard key={service.id} service={service} />
-                ))}
-              </div>
-            )}
-          </div>
-        );
-      })}
-    </section>
+      <MobileBookingBar heroCtaId="servicios-cta" />
+    </>
   );
 }
