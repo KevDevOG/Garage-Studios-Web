@@ -10,7 +10,7 @@ Prevalecen sobre el resto del documento donde lo contradigan:
 - **Servicios de la portada por id, no por nombre**: `HOME_SERVICE_IDS` en `src/lib/home-catalog.ts` (UUID de la tabla `servicio`; la tabla no tiene slug). Renombrar, cambiar el precio o la duración desde el panel no afecta; si un servicio se borra y se vuelve a crear, hay que actualizar su id ahí.
 - **Horario**: franja estática generada desde `STUDIO_HOURS` (`src/lib/schedule.ts`); el JSON-LD también sale de ahí. Sin piloto abierto/cerrado.
 - **Tipografía**: Archivo (lectura, sustituye a Inter en toda la web pública), Big Shoulders 800 (titulares de la portada) y JetBrains Mono (datos). Cargadas con `next/font/google`.
-- **Componentes que quedan sin uso** (no se borran en esta rama; decisión del propietario): `Hero.tsx`, `IntroLoader.tsx`, `PlansLightningBackground.tsx`, `SpotifyShowcase.tsx` y `SpotifyProductions.tsx` (este último ya no se usaba antes). Los vídeos `logo3d.*` y `rayos.webm` siguen en `public/videos`. `ScrollReveal` y `GalleryCard` siguen en uso en otras páginas.
+- **Componentes eliminados** (a petición del propietario, en un commit aparte): `Hero.tsx`, `IntroLoader.tsx`, `PlansLightningBackground.tsx`, `SpotifyShowcase.tsx` y `SpotifyProductions.tsx`. Los vídeos `logo3d.*` y `rayos.webm` siguen en `public/videos`. `ScrollReveal` y `GalleryCard` siguen en uso en otras páginas.
 
 ---
 
