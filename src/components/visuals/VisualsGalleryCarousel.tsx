@@ -31,6 +31,10 @@ export default function VisualsGalleryCarousel({
   const [isHovered, setIsHovered] = useState(false);
   const [isInteracting, setIsInteracting] = useState(false);
   const [isPageVisible, setIsPageVisible] = useState(true);
+  // Fotos horizontales detectadas al cargar: en la tarjeta vertical (3:4) se
+  // recortan y se muestran 2–2,4 veces más anchas que la tarjeta, así que
+  // necesitan una variante mayor para verse nítidas en pantallas 2x/3x.
+  const [landscapeIds, setLandscapeIds] = useState<ReadonlySet<string>>(() => new Set());
 
   // 1. Detectar prefers-reduced-motion (suscripción externa, sin setState en efecto)
   const reducedMotion = usePrefersReducedMotion();
@@ -192,7 +196,15 @@ export default function VisualsGalleryCarousel({
                   src={item.url_imagen}
                   alt={item.titulo || "Imagen de Garage Visuals"}
                   fill
-                  sizes="(max-width: 640px) 260px, 320px"
+                  // Tarjeta de 260/320 px; si la foto es horizontal, el recorte la
+                  // muestra a ~620/760 px de ancho.
+                  sizes={landscapeIds.has(item.id) ? "(max-width: 640px) 620px, 760px" : "(max-width: 640px) 260px, 320px"}
+                  onLoad={(e) => {
+                    const img = e.currentTarget;
+                    if (img.naturalWidth > img.naturalHeight * 1.05 && !landscapeIds.has(item.id)) {
+                      setLandscapeIds((prev) => new Set(prev).add(item.id));
+                    }
+                  }}
                   className="object-cover"
                 />
 
