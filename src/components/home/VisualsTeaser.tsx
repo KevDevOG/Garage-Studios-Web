@@ -46,7 +46,10 @@ export default function VisualsTeaser({ rows }: { rows: DBService[] }) {
                 alt="Concierto grabado por Garage Visuals: artista cantando ante el público"
                 fill
                 placeholder="blur"
-                sizes="(min-width: 1024px) 28vw, 50vw"
+                // Foto 3:2 en caja 3:4: object-cover la muestra 2 veces más ancha
+                // que la caja (≈ 90vw en móvil, ≈ 50vw en escritorio). Con el
+                // sizes anterior (50vw) el iPhone 3x recibía 640 px y la ampliaba.
+                sizes="(min-width: 1024px) 50vw, 90vw"
                 className="object-cover"
               />
             </div>
@@ -60,7 +63,8 @@ export default function VisualsTeaser({ rows }: { rows: DBService[] }) {
                 alt="Rodaje nocturno de un videoclip en la calle"
                 fill
                 placeholder="blur"
-                sizes="(min-width: 1024px) 28vw, 50vw"
+                // Foto 16:9 en caja 3:4: se muestra 2,37 veces más ancha que la caja.
+                sizes="(min-width: 1024px) 62vw, 106vw"
                 className="object-cover"
               />
             </div>

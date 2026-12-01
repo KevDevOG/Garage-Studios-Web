@@ -61,7 +61,8 @@ export default function Navbar() {
               alt="Garage Studios"
               width={200}
               height={60}
-              sizes="(max-width: 640px) 110px, (max-width: 768px) 140px, 190px"
+              // Se muestra a 45 / 56 / 78 px de ancho (h-8 / sm:h-10 / md:h-14).
+              sizes="(min-width: 768px) 80px, (min-width: 640px) 60px, 48px"
               className="h-8 w-auto object-contain sm:h-10 md:h-14"
               priority
             />
@@ -81,7 +82,8 @@ export default function Navbar() {
               alt=""
               width={180}
               height={60}
-              sizes="(max-width: 640px) 80px, 120px"
+              // Se muestra a 37 / 48 / 53 px de ancho (+5 % al pasar el ratón).
+              sizes="(min-width: 640px) 56px, 40px"
               className="relative z-10 h-7 w-auto origin-center object-contain opacity-85 transition-all duration-300 ease-out group-hover:opacity-100 motion-safe:group-hover:scale-105 sm:h-9 md:h-10"
             />
             <span className="relative z-10 text-[10px] font-black uppercase tracking-widest text-white transition-colors duration-300 group-hover:text-amber-400 sm:text-xs md:text-sm">

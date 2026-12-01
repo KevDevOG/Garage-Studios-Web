@@ -84,7 +84,9 @@ export default function StudioRoom() {
           <Photo photo={WIDE} sizes="(min-width: 1024px) 50vw, 100vw" ratio="aspect-[16/9]" />
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
             {DETAILS.map((photo) => (
-              <Photo key={photo.caption} photo={photo} sizes="(min-width: 1024px) 17vw, (min-width: 640px) 33vw, 100vw" ratio="aspect-[4/3]" />
+              // Caja 4:3 con fotos 16:9: object-cover las muestra 1,33 veces más
+              // anchas que la caja; sizes lo tiene en cuenta.
+              <Photo key={photo.caption} photo={photo} sizes="(min-width: 1024px) 23vw, (min-width: 640px) 44vw, 134vw" ratio="aspect-[4/3]" />
             ))}
           </div>
         </div>

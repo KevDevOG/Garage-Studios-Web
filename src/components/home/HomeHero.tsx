@@ -66,7 +66,10 @@ export default function HomeHero({ ctaId, hourlyPrice }: { ctaId: string; hourly
               fill
               preload
               placeholder="blur"
-              sizes="(min-width: 1024px) 58vw, 100vw"
+              // object-cover recorta la foto 16:9: en móvil (caja 4:3) se muestra
+              // 1,33 veces más ancha que la caja y en escritorio ~75 % del viewport.
+              // sizes describe ese ancho real para que el iPhone (3x) no amplíe.
+              sizes="(min-width: 1024px) 75vw, 134vw"
               className="object-cover object-[70%_50%]"
             />
           </div>

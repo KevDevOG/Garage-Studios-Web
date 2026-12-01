@@ -14,6 +14,7 @@ export default function Footer() {
               alt="Garage Studios Logo" 
               width={200} 
               height={70} 
+              sizes="80px"
               className="h-14 w-auto object-contain"
             />
           </Link>
