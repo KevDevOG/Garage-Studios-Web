@@ -113,14 +113,14 @@ export default function ContactoPage() {
       {/* ── Mapa de Ubicación ───────────────────────────────── */}
       <div className="mt-24 rounded-2xl border border-card-border bg-card-bg overflow-hidden animate-slide-up delay-300 shadow-2xl">
         {/* Map Header */}
-        <div className="p-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-8 border-b border-card-border">
+        <div className="p-8 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-8 border-b border-card-border">
           <div>
             <h2 className="text-2xl font-black uppercase italic tracking-tighter text-white flex items-center gap-3">
               <MapPin className="w-8 h-8 text-accent" /> Ubicación
             </h2>
             <p className="mt-2 text-sm font-medium text-muted">C. Drago, 35010 Las Palmas de Gran Canaria, Las Palmas</p>
           </div>
-          <div className="flex flex-col w-full sm:w-auto sm:flex-row gap-4">
+          <div className="flex flex-col w-full sm:w-auto sm:flex-row gap-4 lg:shrink-0">
             <a
               href="https://maps.app.goo.gl/heSYXrycMkAFsBoCA"
               target="_blank"

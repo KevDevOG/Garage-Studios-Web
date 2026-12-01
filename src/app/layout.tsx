@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Big_Shoulders, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PublicChrome from "@/components/PublicChrome";
@@ -9,29 +9,21 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { STUDIO_CONTACT, openingHoursJsonLd } from "@/lib/studio-info";
 
-// Sistema tipográfico de la web pública (ver docs/DESIGN-portada.md):
-// - Archivo: lectura (sustituye a Inter).
-// - Big Shoulders: titulares condensados en mayúsculas.
+// Sistema tipográfico de la web pública (ver docs/DESIGN-portada.md). Todas
+// autoalojadas por next/font (sin peticiones a Google), solo subconjunto latin
+// y display: swap (el texto se pinta enseguida con la fuente de respaldo).
+// - Archivo: lectura (sustituye a Inter). Variable: un archivo para todos los pesos.
 // - JetBrains Mono: datos, etiquetas, precios y pies de foto.
+// - Big Shoulders (titulares) se declara en src/app/page.tsx: solo la usa la
+//   portada y así no se precarga en el resto de páginas.
 const archivo = Archivo({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-body",
   display: "swap",
 });
 
-const bigShoulders = Big_Shoulders({
-  subsets: ["latin", "latin-ext"],
-  weight: "800",
-  variable: "--font-gs-display",
-  display: "swap",
-  // Next no tiene métricas de sustitución para Big Shoulders: respaldo
-  // condensado del sistema para que el cambio de fuente apenas mueva el texto.
-  adjustFontFallback: false,
-  fallback: ["Arial Narrow", "Bahnschrift", "Impact", "sans-serif"],
-});
-
 const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   weight: ["400", "700"],
   variable: "--font-gs-mono",
   display: "swap",
@@ -136,7 +128,7 @@ export default function RootLayout({
   return (
     <html
       lang="es"
-      className={`${archivo.variable} ${bigShoulders.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${archivo.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <script
