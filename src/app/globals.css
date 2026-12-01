@@ -367,6 +367,17 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   .gs-rays > span:nth-child(5) { animation-delay: -11s; }
 }
 
+/* Titulares en cursiva con tracking negativo (páginas secundarias): el
+   letter-spacing también estrecha el espacio entre palabras y, con la
+   inclinación, se juntaban («HABLEMOSDETU SONIDO»). Se compensa solo el
+   espacio entre palabras; el apretado entre letras se mantiene. */
+.italic.tracking-tighter {
+  word-spacing: 0.15em;
+}
+.italic.tracking-tight {
+  word-spacing: 0.1em;
+}
+
 /* FAQ con <details>: sin el triángulo nativo; el signo +/− lo pinta el marcado. */
 .gs-faq summary { list-style: none; }
 .gs-faq summary::-webkit-details-marker { display: none; }
