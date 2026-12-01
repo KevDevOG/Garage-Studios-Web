@@ -7,7 +7,7 @@ import VisualsGallery from "@/components/visuals/VisualsGallery";
 import VideoShowcase from "@/components/visuals/VideoShowcase";
 import PriceRows, { cleanDescription, type PriceRow } from "@/components/site/PriceRows";
 import MobileBookingBar from "@/components/site/MobileBookingBar";
-import { serviceDurationLabel } from "@/lib/service-catalog";
+import { extraDescription, isInformativeExtra, serviceDurationLabel } from "@/lib/service-catalog";
 import { btnInk, btnOutline, btnPrimary, btnPrimaryLg, caption, eyebrow, titleH2, titleSection } from "@/components/site/styles";
 import heroPhoto from "../../../public/images/G VISUALS/Copia de ELAMERICANO4KT-TUCANDELA-1664.jpg";
 
@@ -96,12 +96,6 @@ export default async function VisualsPage() {
     return n.includes("pack") && n.includes("videoclip");
   };
 
-  const isEdicionFoto = (name: string) => {
-    const n = name.toLowerCase();
-    return (n.includes("edición") || n.includes("edicion")) && 
-           (n.includes("foto") || n.includes("fotografía") || n.includes("fotografia"));
-  };
-
   // 1. Filtrar los 3 servicios principales en el orden exacto solicitado
   const mainVisualServices: typeof mappedServices = [];
 
@@ -114,8 +108,8 @@ export default async function VisualsPage() {
   const packService = mappedServices.find(s => isPackVideoclip(s.name));
   if (packService) mainVisualServices.push(packService);
 
-  // 2. Filtrar extra informativo de edición de fotografía
-  const extraVisualService = mappedServices.find(s => isEdicionFoto(s.name));
+  // 2. Extra informativo (edición de fotografía): mismo criterio que /servicios.
+  const extraVisualService = mappedServices.find(s => isInformativeExtra({ nombre: s.name }));
 
   // Filas de la hoja de precios: los 3 principales y, si existe, la edición de
   // fotografía como cuarta fila (PriceRows las numera 01–04).
@@ -136,11 +130,7 @@ export default async function VisualsPage() {
     priceRows.push({
       id: extraVisualService.id,
       name: extraVisualService.name,
-      description: cleanDescription(
-        `Extra disponible. ${
-          extraVisualService.description || "Añade edición y procesado digital profesional a tus tomas fotográficas."
-        }`,
-      ),
+      description: cleanDescription(extraDescription({ descripcion: extraVisualService.description })),
       duration: durationOf(extraVisualService.id),
       price: extraVisualService.price,
       // Sin botón de reserva: el extra es informativo, como antes (se añade a una sesión).

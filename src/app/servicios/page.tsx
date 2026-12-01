@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getActiveServices } from "@/app/actions/services";
-import { groupServicesBySection, serviceDurationLabel } from "@/lib/service-catalog";
+import { extraDescription, groupServicesBySection, isInformativeExtra, serviceDurationLabel } from "@/lib/service-catalog";
 import { formatServicePrice } from "@/lib/home-catalog";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
 import { container, sectionY, titleH2, titleSection, btnPrimaryLg, btnOutline } from "@/components/site/styles";
@@ -100,14 +100,19 @@ export default async function ServiciosPage() {
       <div className="bg-hueso text-tinta">
         <div className={`${container} ${sectionY} pb-28 lg:pb-24`}>
           {groups.map(({ section, services }) => {
-            const rows: PriceRow[] = services.map((s) => ({
-              id: s.id,
-              name: s.nombre,
-              description: cleanDescription(s.descripcion),
-              duration: serviceDurationLabel(s),
-              price: formatServicePrice(s.precio),
-              reserveHref: `/reservas?servicio=${s.id}`,
-            }));
+            const rows: PriceRow[] = services.map((s) => {
+              // Los extras informativos (edición de fotografía) se ven igual que en
+              // /visuals: «Extra disponible…» y sin botón de reserva propio.
+              const extra = isInformativeExtra(s);
+              return {
+                id: s.id,
+                name: s.nombre,
+                description: cleanDescription(extra ? extraDescription(s) : s.descripcion),
+                duration: serviceDurationLabel(s),
+                price: formatServicePrice(s.precio),
+                reserveHref: extra ? null : `/reservas?servicio=${s.id}`,
+              };
+            });
             const label = section.label;
 
             return (
