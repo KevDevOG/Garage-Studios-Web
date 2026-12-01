@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
+import { btnOutline } from "@/components/site/styles";
 
 const MAP_EMBED_URL =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3519.2068559041677!2d-15.45431782387618!3d28.109726607628502!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xc40957fdb7a8903%3A0x8f5d83a7d7675671!2sGarage%20Studios!5e0!3m2!1ses!2ses!4v1777767285936!5m2!1ses!2ses";
@@ -28,7 +29,7 @@ export default function MapOnDemand() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-[2px] border border-hueso px-5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-hueso transition-colors hover:bg-hueso hover:text-[#050505]"
+            className={`shrink-0 ${btnOutline}`}
           >
             Ver mapa
           </button>

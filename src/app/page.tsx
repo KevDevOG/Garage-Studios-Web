@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Big_Shoulders } from "next/font/google";
 import { getActiveServices } from "@/app/actions/services";
 import {
   HOME_SERVICE_IDS,
@@ -17,7 +16,7 @@ import StudioRoom from "@/components/home/StudioRoom";
 import VisualsTeaser from "@/components/home/VisualsTeaser";
 import FAQ from "@/components/FAQ";
 import HomeContact from "@/components/home/HomeContact";
-import MobileBookingBar from "@/components/home/MobileBookingBar";
+import MobileBookingBar from "@/components/site/MobileBookingBar";
 
 export const metadata: Metadata = {
   title: "Estudio de Grabación y Producción Musical en Las Palmas | Garage Studios",
@@ -56,20 +55,6 @@ export const revalidate = 3600;
 
 const HERO_CTA_ID = "hero-cta";
 
-// Titulares condensados. Solo los usa la portada: declarada aquí, next/font
-// la precarga únicamente en "/" (la utilidad font-display la toma de
-// --font-gs-display, que se define en el contenedor de abajo).
-const bigShoulders = Big_Shoulders({
-  subsets: ["latin"],
-  weight: "800",
-  variable: "--font-gs-display",
-  display: "swap",
-  // Next no tiene métricas de sustitución para Big Shoulders: respaldo
-  // condensado del sistema para que el cambio de fuente apenas mueva el texto.
-  adjustFontFallback: false,
-  fallback: ["Arial Narrow", "Bahnschrift", "Impact", "sans-serif"],
-});
-
 /**
  * Portada «Sesión en curso» (docs/DESIGN-portada.md): horario, hero, hoja de
  * precios, producciones, el cuarto, Garage Visuals, preguntas y contacto.
@@ -82,7 +67,7 @@ export default async function HomePage() {
   const beatsMin = minPriceInCategory(services, "Beats");
 
   return (
-    <div className={bigShoulders.variable}>
+    <div>
       <ScheduleStrip />
       <HomeHero ctaId={HERO_CTA_ID} hourlyPrice={hourlyPrice} />
       <SessionSheet rows={selectSessionSheet(services)} beatsFrom={beatsMin !== null ? formatServicePrice(beatsMin) : null} />

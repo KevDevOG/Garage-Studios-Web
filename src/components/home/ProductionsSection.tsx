@@ -1,6 +1,7 @@
 import Image from "next/image";
 import artistsPhoto from "../../../public/images/G VISUALS/Copia de TAYLER-ROB-7142.jpg";
 import ProductionsPlayer from "./ProductionsPlayer";
+import { caption, eyebrow, titleH2 } from "@/components/site/styles";
 
 /** «Lo que ha salido de la sala»: foto de artistas, lista y un solo reproductor. */
 export default function ProductionsSection() {
@@ -16,10 +17,10 @@ export default function ProductionsSection() {
       </div>
 
       <div className="relative mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:py-24">
-        <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">Producciones</p>
+        <p className={`${eyebrow} text-muted`}>Producciones</p>
         <h2
           id="producciones-title"
-          className="mt-3 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase text-hueso"
+          className={`mt-3 ${titleH2} text-hueso`}
         >
           Lo que ha salido de la sala
         </h2>
@@ -40,7 +41,7 @@ export default function ProductionsSection() {
               />
             </div>
             <div className="h-[3px] bg-[#c026d3]" aria-hidden="true" />
-            <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+            <figcaption className={`mt-2 ${caption} text-muted`}>
               Artistas de la casa · sesión en sala
             </figcaption>
           </figure>

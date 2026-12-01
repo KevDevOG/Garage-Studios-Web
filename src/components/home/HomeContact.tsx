@@ -3,6 +3,7 @@ import dynamic from "next/dynamic";
 import contactPhoto from "../../../public/images/G VISUALS/COBAS-7167.jpg";
 import { STUDIO_CONTACT, openingHoursRows } from "@/lib/studio-info";
 import MapOnDemand from "./MapOnDemand";
+import { caption, dataLabel, eyebrow, titleH2 } from "@/components/site/styles";
 
 const ContactForm = dynamic(() => import("@/components/ContactForm"));
 
@@ -13,8 +14,8 @@ export default function HomeContact() {
   return (
     <section id="contacto" aria-labelledby="contacto-title" className="scroll-mt-24 border-t border-filete bg-card-bg">
       <div className="mx-auto max-w-[1320px] px-4 py-16 sm:px-6 lg:py-24">
-        <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent">Contacto</p>
-        <h2 id="contacto-title" className="mt-3 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase text-hueso">
+        <p className={`${eyebrow} text-accent`}>Contacto</p>
+        <h2 id="contacto-title" className={`mt-3 ${titleH2} text-hueso`}>
           Cuéntanos qué quieres grabar
         </h2>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-hueso/85">
@@ -31,7 +32,7 @@ export default function HomeContact() {
                   {STUDIO_CONTACT.street} · {STUDIO_CONTACT.city}
                 </p>
 
-                <p className="mt-6 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent">Horario</p>
+                <p className={`mt-6 ${dataLabel} text-accent`}>Horario</p>
                 <table className="mt-2 w-full font-mono text-sm text-hueso">
                   <caption className="sr-only">Horario del estudio (hora de Canarias)</caption>
                   <tbody>
@@ -46,7 +47,7 @@ export default function HomeContact() {
                   </tbody>
                 </table>
 
-                <p className="mt-6 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent">Teléfono y WhatsApp</p>
+                <p className={`mt-6 ${dataLabel} text-accent`}>Teléfono y WhatsApp</p>
                 <p className="mt-1 flex flex-wrap gap-x-4">
                   <a href={STUDIO_CONTACT.phoneHref} className={`inline-flex min-h-11 items-center ${linkClass}`}>
                     {STUDIO_CONTACT.phoneDisplay}
@@ -61,14 +62,14 @@ export default function HomeContact() {
                   </a>
                 </p>
 
-                <p className="mt-4 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent">Email</p>
+                <p className={`mt-4 ${dataLabel} text-accent`}>Email</p>
                 <p className="mt-1">
                   <a href={`mailto:${STUDIO_CONTACT.email}`} className={`inline-flex min-h-11 items-center break-all ${linkClass}`}>
                     {STUDIO_CONTACT.email}
                   </a>
                 </p>
 
-                <p className="mt-4 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent">Redes</p>
+                <p className={`mt-4 ${dataLabel} text-accent`}>Redes</p>
                 <p className="mt-1 flex flex-wrap gap-x-4">
                   <a href={STUDIO_CONTACT.instagram.url} target="_blank" rel="noopener noreferrer" className={`inline-flex min-h-11 items-center ${linkClass}`}>
                     Instagram {STUDIO_CONTACT.instagram.handle}
@@ -96,7 +97,7 @@ export default function HomeContact() {
                 />
               </div>
               <div className="h-[3px] bg-[#22d3ee]" aria-hidden="true" />
-              <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">
+              <figcaption className={`mt-2 ${caption} text-muted`}>
                 {STUDIO_CONTACT.coordinates} · Calle Drago
               </figcaption>
             </figure>

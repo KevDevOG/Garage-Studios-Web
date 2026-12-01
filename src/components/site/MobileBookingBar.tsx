@@ -6,21 +6,30 @@ import { MessageCircle, Phone } from "lucide-react";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
 
 /**
- * Barra fija de reserva en móvil (< 1024 px). Aparece cuando el CTA del hero
- * sale de la pantalla y se oculta al llegar al pie, para no tapar sus enlaces.
+ * Barra fija de acción en móvil (< 1024 px), común a la portada y a las páginas
+ * interiores. Con `heroCtaId` aparece cuando ese CTA sale de la pantalla; sin
+ * él, se ve desde el principio. Siempre se oculta al llegar al pie, para no
+ * tapar sus enlaces. Las páginas que la usan reservan su hueco al final del
+ * contenido (clase `pb-24 lg:pb-0` o equivalente) si su último bloque es
+ * interactivo.
  */
 export default function MobileBookingBar({
   heroCtaId,
-  hourlyPrice,
+  hourlyPrice = null,
+  label,
+  href = "/reservas",
 }: {
-  heroCtaId: string;
-  hourlyPrice: string | null;
+  heroCtaId?: string;
+  hourlyPrice?: string | null;
+  /** Texto del botón principal. Por defecto: «Reservar — desde X €/h» o «Reservar sesión». */
+  label?: string;
+  href?: string;
 }) {
-  const [heroVisible, setHeroVisible] = useState(true);
+  const [heroVisible, setHeroVisible] = useState(Boolean(heroCtaId));
   const [footerVisible, setFooterVisible] = useState(false);
 
   useEffect(() => {
-    const hero = document.getElementById(heroCtaId);
+    const hero = heroCtaId ? document.getElementById(heroCtaId) : null;
     const footer = document.querySelector("footer");
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
@@ -45,10 +54,10 @@ export default function MobileBookingBar({
     >
       <div className="flex gap-2">
         <Link
-          href="/reservas"
+          href={href}
           className="flex min-h-12 flex-1 items-center justify-center rounded-[2px] bg-accent px-3 font-mono text-xs font-bold uppercase tracking-[0.04em] text-[#050505] transition-colors hover:bg-ambar-hover"
         >
-          {hourlyPrice ? `Reservar — desde ${hourlyPrice}/h` : "Reservar sesión"}
+          {label ?? (hourlyPrice ? `Reservar — desde ${hourlyPrice}/h` : "Reservar sesión")}
         </Link>
         <a
           href={STUDIO_CONTACT.whatsappHref}

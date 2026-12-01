@@ -4,6 +4,7 @@ import roomWide from "../../../public/images/PHOTOS-GOOGLE-MAP-G-STUDIOS.jpg";
 import vocalBooth from "../../../public/images/PHOTOS-GOOGLE-MAP-G-STUDIOS3.jpg";
 import apolloSolo from "../../../public/images/PHOTOS-GOOGLE-MAP-G-STUDIOS4.jpg";
 import flStudio from "../../../public/images/PHOTOS-GOOGLE-MAP-G-STUDIOS6.jpg";
+import { caption, dataLabel, eyebrow, titleH2 } from "@/components/site/styles";
 
 interface RoomPhoto {
   src: StaticImageData;
@@ -54,7 +55,7 @@ function Photo({ photo, sizes, ratio }: { photo: RoomPhoto; sizes: string; ratio
         <Image src={photo.src} alt={photo.alt} fill placeholder="blur" sizes={sizes} className="object-cover" />
       </div>
       <div className="h-[3px]" style={{ backgroundColor: photo.led }} aria-hidden="true" />
-      <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted">{photo.caption}</figcaption>
+      <figcaption className={`mt-2 ${caption} text-muted`}>{photo.caption}</figcaption>
     </figure>
   );
 }
@@ -65,8 +66,8 @@ export default function StudioRoom() {
     <section aria-labelledby="cuarto-title" className="border-b border-filete bg-[#050505]">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:py-24">
         <div className="lg:col-span-3">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-muted">El estudio</p>
-          <h2 id="cuarto-title" className="mt-3 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase text-hueso">
+          <p className={`${eyebrow} text-muted`}>El estudio</p>
+          <h2 id="cuarto-title" className={`mt-3 ${titleH2} text-hueso`}>
             El cuarto
           </h2>
           <p className="mt-4 text-base leading-relaxed text-hueso/85">
@@ -94,7 +95,7 @@ export default function StudioRoom() {
         <dl className="self-start border-t border-filete lg:col-span-3">
           {GEAR.map((g) => (
             <div key={g.title} className="border-b border-filete py-4">
-              <dt className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent">{g.title}</dt>
+              <dt className={`${dataLabel} text-accent`}>{g.title}</dt>
               <dd className="mt-1 font-mono text-sm leading-relaxed text-hueso">{g.items}</dd>
             </div>
           ))}

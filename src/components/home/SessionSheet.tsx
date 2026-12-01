@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { DBService } from "@/app/actions/services";
 import { formatServicePrice } from "@/lib/home-catalog";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
+import { btnInkSm, eyebrow, titleH2 } from "@/components/site/styles";
 
 function clean(text: string | null | undefined): string {
   return (text ?? "").trim().replace(/\.$/, "");
@@ -25,8 +26,8 @@ export default function SessionSheet({ rows, beatsFrom }: { rows: DBService[]; b
     <section id="precios" aria-labelledby="precios-title" className="scroll-mt-24 bg-hueso text-tinta">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:py-24">
         <div className="lg:col-span-4">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-tinta-suave">Hoja de sesión</p>
-          <h2 id="precios-title" className="mt-3 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase">
+          <p className={`${eyebrow} text-tinta-suave`}>Hoja de sesión</p>
+          <h2 id="precios-title" className={`mt-3 ${titleH2}`}>
             Precios de la sala
           </h2>
           <p className="mt-4 max-w-sm text-base leading-relaxed text-tinta-suave">
@@ -78,7 +79,7 @@ export default function SessionSheet({ rows, beatsFrom }: { rows: DBService[]; b
                         <Link
                           href={`/reservas?servicio=${s.id}`}
                           aria-label={`Reservar ${s.nombre}`}
-                          className="inline-flex min-h-11 items-center rounded-[2px] bg-tinta px-4 font-mono text-[11px] font-bold uppercase tracking-[0.06em] text-hueso transition-colors hover:bg-[#2a2a2a]"
+                          className={`${btnInkSm}`}
                         >
                           Reservar
                         </Link>

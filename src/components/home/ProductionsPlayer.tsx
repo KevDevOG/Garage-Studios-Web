@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { SPOTIFY_ENTRIES } from "./productions-data";
+import { btnPrimary, caption } from "@/components/site/styles";
 
 /**
  * Lista de producciones + un único reproductor de Spotify.
@@ -37,7 +38,7 @@ export default function ProductionsPlayer() {
                 href={item.spotifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex min-h-12 items-center px-3 font-mono text-[11px] uppercase tracking-[0.06em] text-muted transition-colors hover:text-accent"
+                className={`flex min-h-12 items-center px-3 ${caption} text-muted transition-colors hover:text-accent`}
                 aria-label={`Abrir ${item.label} en Spotify (se abre en otra pestaña)`}
               >
                 Spotify
@@ -66,7 +67,7 @@ export default function ProductionsPlayer() {
             <button
               type="button"
               onClick={() => setLoaded(true)}
-              className="inline-flex min-h-12 items-center rounded-[2px] bg-accent px-5 font-mono text-xs font-bold uppercase tracking-[0.06em] text-[#050505] transition-colors hover:bg-ambar-hover"
+              className={btnPrimary}
             >
               Cargar reproductor de Spotify
             </button>

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
+import { eyebrow, titleH2 } from "@/components/site/styles";
 
 interface FAQItem {
   question: string;
@@ -63,8 +64,8 @@ export default function FAQ() {
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:py-24">
         <div className="lg:col-span-4">
           <div className="lg:sticky lg:top-28">
-            <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent">Preguntas frecuentes</p>
-            <h2 id="preguntas-title" className="mt-3 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase text-hueso">
+            <p className={`${eyebrow} text-accent`}>Preguntas frecuentes</p>
+            <h2 id="preguntas-title" className={`mt-3 ${titleH2} text-hueso`}>
               Antes de venir
             </h2>
           </div>

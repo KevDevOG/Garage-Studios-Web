@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import heroPhoto from "../../../public/images/PHOTOS-GOOGLE-MAP-G-STUDIOS5.jpg";
 import { STUDIO_CONTACT } from "@/lib/studio-info";
+import { btnPrimaryLg, caption, eyebrow } from "@/components/site/styles";
 
 /**
  * Hero asimétrico: texto a la izquierda y foto real del estudio a sangre a la
@@ -13,7 +14,7 @@ export default function HomeHero({ ctaId, hourlyPrice }: { ctaId: string; hourly
       <div className="grid lg:min-h-[640px] lg:grid-cols-12">
         {/* Texto (primero en el DOM; en móvil la foto se muestra encima) */}
         <div className="order-2 flex flex-col justify-center px-4 py-10 sm:px-6 lg:order-1 lg:col-span-5 lg:py-16 lg:pl-[max(1.5rem,calc((100vw-1320px)/2+1.5rem))] lg:pr-10">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent">Sala de grabación · Since 2025</p>
+          <p className={`${eyebrow} text-accent`}>Sala de grabación · Since 2025</p>
           <h1 id="hero-title" className="mt-4 text-hueso">
             {/* Tope de 6,5vw: «GRABACIÓN» debe caber en la columna de 5/12 en escritorio. */}
             <span className="block font-display text-[clamp(3.25rem,6.5vw,6.75rem)] leading-[0.9] font-extrabold uppercase [overflow-wrap:anywhere] max-lg:text-[clamp(3.25rem,13vw,6rem)]">
@@ -29,7 +30,7 @@ export default function HomeHero({ ctaId, hourlyPrice }: { ctaId: string; hourly
             <Link
               id={ctaId}
               href="/reservas"
-              className="inline-flex min-h-[52px] items-center justify-center rounded-[2px] bg-accent px-6 font-mono text-sm font-bold uppercase tracking-[0.04em] text-[#050505] transition-colors hover:bg-ambar-hover active:translate-y-px"
+              className={`${btnPrimaryLg}`}
             >
               {hourlyPrice ? `Reservar sesión — desde ${hourlyPrice}/h` : "Reservar sesión"}
             </Link>
@@ -74,7 +75,7 @@ export default function HomeHero({ ctaId, hourlyPrice }: { ctaId: string; hourly
             />
           </div>
           <div className="h-[3px] bg-[#a3c81a]" aria-hidden="true" />
-          <figcaption className="px-4 py-2 font-mono text-[11px] uppercase tracking-[0.06em] text-muted sm:px-6">
+          <figcaption className={`px-4 py-2 ${caption} text-muted sm:px-6`}>
             RØDE · filtro antipop · cabina de voz
           </figcaption>
         </figure>

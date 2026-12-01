@@ -4,6 +4,7 @@ import type { DBService } from "@/app/actions/services";
 import { formatServicePrice } from "@/lib/home-catalog";
 import concertPhoto from "../../../public/images/G VISUALS/Bambuhorizontal-0861.jpg";
 import shootPhoto from "../../../public/images/G VISUALS/Copia de LANZAROTELA3RRR-2685.jpg";
+import { btnInk, caption, eyebrow, titleH2 } from "@/components/site/styles";
 
 /** Garage Visuals en modo claro (la submarca ya usa #FAFAFA / #111 en /visuals). */
 export default function VisualsTeaser({ rows }: { rows: DBService[] }) {
@@ -11,8 +12,8 @@ export default function VisualsTeaser({ rows }: { rows: DBService[] }) {
     <section aria-labelledby="visuals-title" className="bg-visuals-bg text-tinta">
       <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:py-24">
         <div className="lg:col-span-5">
-          <p className="font-mono text-xs uppercase tracking-[0.08em] text-tinta-suave">Garage Visuals</p>
-          <h2 id="visuals-title" className="mt-3 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase">
+          <p className={`${eyebrow} text-tinta-suave`}>Garage Visuals</p>
+          <h2 id="visuals-title" className={`mt-3 ${titleH2}`}>
             Después de la toma, la imagen
           </h2>
           <p className="mt-4 max-w-md text-base leading-relaxed text-tinta-suave">
@@ -32,7 +33,7 @@ export default function VisualsTeaser({ rows }: { rows: DBService[] }) {
 
           <Link
             href="/visuals"
-            className="mt-8 inline-flex min-h-12 items-center rounded-[2px] bg-tinta px-6 font-mono text-xs font-bold uppercase tracking-[0.06em] text-visuals-bg transition-colors hover:bg-[#2a2a2a]"
+            className={`mt-8 ${btnInk}`}
           >
             Ver Garage Visuals
           </Link>
@@ -54,7 +55,7 @@ export default function VisualsTeaser({ rows }: { rows: DBService[] }) {
               />
             </div>
             <div className="h-[3px] bg-[#22d3ee]" aria-hidden="true" />
-            <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-tinta-suave">Directo · Garage Visuals</figcaption>
+            <figcaption className={`mt-2 ${caption} text-tinta-suave`}>Directo · Garage Visuals</figcaption>
           </figure>
           <figure className="mt-16 sm:mt-24">
             <div className="relative aspect-[3/4] overflow-hidden">
@@ -69,7 +70,7 @@ export default function VisualsTeaser({ rows }: { rows: DBService[] }) {
               />
             </div>
             <div className="h-[3px] bg-[#a3c81a]" aria-hidden="true" />
-            <figcaption className="mt-2 font-mono text-[11px] uppercase tracking-[0.06em] text-tinta-suave">Rodaje de videoclip · noche</figcaption>
+            <figcaption className={`mt-2 ${caption} text-tinta-suave`}>Rodaje de videoclip · noche</figcaption>
           </figure>
         </div>
       </div>
