@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import GalleryCard from "@/components/GalleryCard";
-import ScrollReveal from "@/components/ScrollReveal";
+import PageHeader from "@/components/site/PageHeader";
+import MobileBookingBar from "@/components/site/MobileBookingBar";
+import { btnOutline, btnPrimary, btnPrimaryLg, caption, container, eyebrow, sectionY } from "@/components/site/styles";
 import { getPublicGalleryImages } from "@/app/actions/gallery-public";
 
 export const metadata: Metadata = {
@@ -28,33 +31,47 @@ export default async function GaleriaPage() {
   const imagenes = await getPublicGalleryImages();
 
   return (
-    <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      {/* Encabezado */}
-      <div className="mb-20 text-center animate-fade-in">
-        <h1 className="text-4xl font-black uppercase italic tracking-tighter sm:text-6xl">Nuestro <span className="text-accent">Estudio</span></h1>
-        <div className="mx-auto mt-6 h-1.5 w-24 bg-accent"></div>
-        <p className="mx-auto mt-8 max-w-2xl text-lg font-medium text-muted">
-          Un vistazo al equipo, la técnica y la atmósfera donde el talento local se transforma en sonido profesional.
-        </p>
-      </div>
+    <div className="bg-[#050505]">
+      <PageHeader
+        eyebrow="El estudio"
+        title="Nuestro estudio"
+        intro="Un vistazo al equipo, la técnica y la atmósfera donde el talento local se transforma en sonido profesional."
+        actions={
+          <Link id="galeria-cta" href="/reservas" className={btnPrimaryLg}>
+            Reservar sesión
+          </Link>
+        }
+      />
 
-      {/* Grid de imágenes */}
-      {imagenes.length === 0 ? (
-        <div className="py-16 text-center">
-          <p className="text-4xl" aria-hidden="true">📷</p>
-          <p className="mt-4 text-muted">
-            Estamos preparando nuestra galería. ¡Vuelve pronto!
-          </p>
+      <section aria-label="Fotos del estudio" className={`${container} ${sectionY}`}>
+        {imagenes.length === 0 ? (
+          <div className="border-t border-filete py-12">
+            <p className={`${caption} text-muted`}>Estamos preparando nuestra galería. ¡Vuelve pronto!</p>
+          </div>
+        ) : (
+          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+            {imagenes.map((item, idx) => (
+              <GalleryCard key={item.id} item={item} preload={idx === 0} />
+            ))}
+          </div>
+        )}
+      </section>
+
+      <section aria-label="Reservar" className="border-t border-filete pb-24 lg:pb-0">
+        <div className={`${container} flex flex-col gap-6 py-12 sm:flex-row sm:items-center sm:justify-between lg:py-16`}>
+          <p className={`${eyebrow} text-muted`}>¿Te gusta lo que ves?</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/reservas" className={btnPrimary}>
+              Reservar sesión
+            </Link>
+            <Link href="/servicios" className={btnOutline}>
+              Ver servicios
+            </Link>
+          </div>
         </div>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          {imagenes.map((item, idx) => (
-            <ScrollReveal key={item.id} delay={Math.min(idx, 7) * 0.05} distance={24} duration={0.6}>
-              <GalleryCard item={item} priority={idx < 4} />
-            </ScrollReveal>
-          ))}
-        </div>
-      )}
-    </section>
+      </section>
+
+      <MobileBookingBar heroCtaId="galeria-cta" />
+    </div>
   );
 }
