@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Play, X, ExternalLink, Film } from "lucide-react";
-import ScrollReveal from "@/components/ScrollReveal";
+import { Play, X, ExternalLink } from "lucide-react";
+import { container, sectionY, eyebrow, titleH2, caption, bodyOnDark, btnPrimary, btnOutline } from "@/components/site/styles";
 
 interface VideoItem {
   title: string;
@@ -92,57 +92,42 @@ export default function VideoShowcase() {
   }, [activeVideo]);
 
   return (
-    <section id="trabajos" className="relative w-full bg-[#0a0a0a] text-white py-24 sm:py-32 overflow-hidden border-b border-white/5">
-      {/* Patrón de fondo sutil */}
-      <div 
-        className="absolute inset-0 opacity-[0.02] pointer-events-none" 
-        style={{ 
-          backgroundImage: 'radial-gradient(#fff 1px, transparent 1px)', 
-          backgroundSize: '40px 40px' 
-        }}
-      ></div>
+    <section id="trabajos" className={`relative w-full bg-[#050505] text-hueso ${sectionY}`}>
+      <div className={container}>
 
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 relative z-10">
-        
         {/* Cabecera de la sección */}
-        <ScrollReveal>
-          <div className="mb-16 text-center sm:text-left">
-            <span className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-accent shadow-sm">
-              <Film className="w-3.5 h-3.5" /> Últimos lanzamientos
-            </span>
-            <h2 className="mt-4 text-4xl sm:text-6xl font-black uppercase italic tracking-tighter text-white">
-              VIDEOS <span className="text-accent">AUDIOVISUALES</span>
-            </h2>
-            <div className="mt-4 h-1 w-20 bg-accent hidden sm:block"></div>
-            <p className="mt-6 text-gray-400 font-medium max-w-2xl text-base sm:text-lg">
-              Videoclips y piezas audiovisuales creadas para artistas y proyectos reales.
-            </p>
-          </div>
-        </ScrollReveal>
+        <div className="mb-12 max-w-2xl">
+          <p className={`${eyebrow} text-accent`}>Últimos lanzamientos</p>
+          <h2 className={`${titleH2} mt-3 text-hueso`}>Videos audiovisuales</h2>
+          <p className={`${bodyOnDark} mt-5`}>
+            Videoclips y piezas audiovisuales creadas para artistas y proyectos reales.
+          </p>
+        </div>
 
         {/* Grid del Portfolio */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {youtubeWorks.map((work, index) => (
-            <ScrollReveal key={index} delay={index * 0.1} distance={30}>
-              <div
-                role="button"
-                tabIndex={0}
-                onClick={() => handleOpen(work)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    handleOpen(work);
-                  }
-                }}
-                className="group relative aspect-video w-full overflow-hidden rounded-3xl border border-white/10 bg-[#121212] shadow-xl hover:shadow-2xl transition-all duration-500 cursor-pointer outline-none focus:ring-2 focus:ring-accent focus:ring-offset-4 focus:ring-offset-[#0a0a0a]"
-                aria-label={`Reproducir videoclip ${work.title} de ${work.artist}`}
-              >
+            <div
+              key={index}
+              role="button"
+              tabIndex={0}
+              onClick={() => handleOpen(work)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleOpen(work);
+                }
+              }}
+              className="group cursor-pointer"
+              aria-label={`Reproducir videoclip ${work.title} de ${work.artist}`}
+            >
+              <div className="relative aspect-video w-full overflow-hidden border-b-[3px] border-accent bg-[#121212]">
                 {/* Fallback de imagen usando img estándar (muy seguro para URLs cruzadas de YouTube) */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={work.thumbnail}
                   alt={work.title}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 brightness-[0.8] group-hover:brightness-95"
+                  className="absolute inset-0 h-full w-full object-cover"
                   onError={(e) => {
                     // Fallback a hqdefault si maxresdefault no carga
                     const target = e.target as HTMLImageElement;
@@ -155,32 +140,18 @@ export default function VideoShowcase() {
                   }}
                 />
 
-                {/* Badge superior derecho */}
-                <span className="absolute top-4 right-4 z-20 rounded-full border border-accent/20 bg-black/40 backdrop-blur-md px-3 py-1 text-[9px] font-black uppercase tracking-widest text-accent">
-                  Videoclip
-                </span>
-
-                {/* Overlay gradiente premium */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/30 to-black/20 group-hover:via-black/40 transition-all duration-300 z-10"></div>
-
                 {/* Botón central de Play */}
-                <div className="absolute inset-0 flex items-center justify-center z-20">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white shadow-2xl backdrop-blur-md scale-95 group-hover:scale-110 group-hover:bg-white group-hover:text-black group-hover:border-white transition-all duration-300">
-                    <Play className="w-6 h-6 fill-current translate-x-[2px]" />
+                <div className="absolute inset-0 flex items-center justify-center bg-[#050505]/30">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-[2px] border border-hueso bg-[#050505]/70 text-hueso transition-colors group-hover:bg-accent group-hover:border-accent group-hover:text-[#050505]">
+                    <Play className="h-6 w-6 fill-current" />
                   </div>
                 </div>
-
-                {/* Títulos en la parte inferior */}
-                <div className="absolute bottom-0 left-0 right-0 p-6 z-20">
-                  <h3 className="text-lg font-black uppercase italic tracking-tight text-white group-hover:text-accent transition-colors duration-300 line-clamp-1">
-                    {work.title}
-                  </h3>
-                  <p className="mt-1 text-xs font-bold uppercase tracking-widest text-gray-400">
-                    {work.artist}
-                  </p>
-                </div>
               </div>
-            </ScrollReveal>
+
+              {/* Pie de miniatura */}
+              <p className={`${caption} mt-3 text-hueso`}>{work.title}</p>
+              <p className={`${caption} mt-1 text-hueso/60`}>{work.artist} / Videoclip</p>
+            </div>
           ))}
         </div>
       </div>
@@ -188,7 +159,7 @@ export default function VideoShowcase() {
       {/* Modal / Lightbox de Vídeo */}
       {activeVideo && (
         <div
-          className={`fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md p-4 sm:p-8 transition-opacity duration-300 ease-out ${
+          className={`fixed inset-0 z-50 flex items-center justify-center bg-[#050505]/95 p-4 sm:p-8 transition-opacity duration-300 ease-out ${
             animate ? "opacity-100" : "opacity-0"
           }`}
           role="dialog"
@@ -199,32 +170,32 @@ export default function VideoShowcase() {
           {/* Contenedor del Modal */}
           <div 
             className={`relative w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl transition-all duration-300 ease-out ${
-              animate ? "opacity-100 scale-100" : "opacity-0 scale-95"
+              animate ? "opacity-100" : "opacity-0"
             }`}
             onClick={(e) => e.stopPropagation()}
           >
             {/* Cabecera superior cinematográfica */}
             <div className="flex items-start justify-between gap-6 mb-4">
               <div>
-                <span className="text-[10px] font-black uppercase tracking-widest text-[#f59e0b] bg-[#f59e0b]/10 border border-[#f59e0b]/20 px-2.5 py-1 rounded-full">
+                <span className={`${eyebrow} text-accent`}>
                   {activeVideo.artist} / VIDEOCLIP OFICIAL
                 </span>
-                <h3 className="text-xl sm:text-3xl font-black uppercase italic tracking-tight text-white mt-2 leading-tight">
+                <h3 className="mt-2 font-display text-xl leading-tight font-extrabold uppercase text-hueso sm:text-3xl">
                   {activeVideo.title}
                 </h3>
               </div>
               <button
                 onClick={handleClose}
-                className="flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 text-xs font-black uppercase tracking-widest text-white transition-all cursor-pointer select-none outline-none focus:ring-2 focus:ring-accent"
+                className={`${btnOutline} shrink-0 gap-2 cursor-pointer select-none`}
                 aria-label="Cerrar reproductor"
               >
                 <span>CERRAR</span>
-                <X className="w-4 h-4 text-accent" />
+                <X className="h-4 w-4" />
               </button>
             </div>
 
             {/* Contenedor del Iframe de YouTube */}
-            <div className="relative aspect-video w-full rounded-2xl border border-accent/20 bg-black overflow-hidden shadow-2xl shadow-accent/10">
+            <div className="relative aspect-video w-full overflow-hidden border-b-[3px] border-accent bg-black">
               <iframe
                 src={`${activeVideo.embedUrl}?autoplay=1`}
                 title={activeVideo.title}
@@ -236,7 +207,7 @@ export default function VideoShowcase() {
 
             {/* Pie de página del modal */}
             <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-              <p className="text-sm text-gray-400 max-w-2xl leading-relaxed">
+              <p className="max-w-2xl text-sm leading-relaxed text-hueso/70">
                 {activeVideo.description || "Videoclip oficial producido por Garage Visuals."}
               </p>
               
@@ -244,9 +215,9 @@ export default function VideoShowcase() {
                 href={activeVideo.youtubeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-red-650 hover:bg-red-650 px-6 py-3 text-xs font-black uppercase tracking-widest text-white transition-all hover:scale-105 active:scale-95 shadow-lg shadow-red-600/25 outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-black"
+                className={`${btnPrimary} gap-2`}
               >
-                Ver en YouTube <ExternalLink className="w-3.5 h-3.5" />
+                Ver en YouTube <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
           </div>

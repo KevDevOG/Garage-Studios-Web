@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { VisualImage } from "@/app/actions/visuals";
 import { usePrefersReducedMotion } from "@/lib/use-media-query";
+import { eyebrow, titleH3, caption } from "@/components/site/styles";
 
 interface VisualsGalleryCarouselProps {
   title: string;
@@ -120,11 +121,11 @@ export default function VisualsGalleryCarousel({
       {/* Cabecera de la categoría */}
       <div className="mb-8 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
         <div className="max-w-xl">
-          <span className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-accent mb-2">
+          <span className={`${eyebrow} mb-2 flex items-center gap-2 text-tinta-suave`}>
             {icon} {title}
           </span>
-          <h3 className="text-2xl sm:text-3xl font-black uppercase italic text-gray-950 tracking-tighter">{title}</h3>
-          <p className="mt-2 text-sm text-gray-600 font-medium leading-relaxed">{description}</p>
+          <h3 className={`${titleH3} text-tinta`}>{title}</h3>
+          <p className="mt-2 text-sm leading-relaxed text-tinta-suave">{description}</p>
         </div>
 
         {/* Botones de navegación manual en desktop */}
@@ -132,17 +133,17 @@ export default function VisualsGalleryCarousel({
           <div className="hidden md:flex gap-2">
             <button
               onClick={() => handleManualScroll("left")}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-800 transition-all hover:bg-gray-50 hover:border-gray-300 shadow-sm active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-tinta text-tinta transition-colors hover:bg-tinta hover:text-visuals-bg"
               aria-label="Anterior"
             >
-              <ChevronLeft className="w-5 h-5 text-accent" />
+              <ChevronLeft className="h-5 w-5" />
             </button>
             <button
               onClick={() => handleManualScroll("right")}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-800 transition-all hover:bg-gray-50 hover:border-gray-300 shadow-sm active:scale-95"
+              className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-tinta text-tinta transition-colors hover:bg-tinta hover:text-visuals-bg"
               aria-label="Siguiente"
             >
-              <ChevronRight className="w-5 h-5 text-accent" />
+              <ChevronRight className="h-5 w-5" />
             </button>
           </div>
         )}
@@ -151,13 +152,13 @@ export default function VisualsGalleryCarousel({
       {/* Contenido del Carrusel */}
       {images.length === 0 ? (
         /* Tarjeta elegante de Placeholder */
-        <div className="flex items-center justify-center border-2 border-dashed border-gray-250/60 rounded-3xl bg-white p-12 text-center w-full min-h-[250px] shadow-sm">
+        <div className="flex min-h-[250px] w-full items-center justify-center border border-dashed border-tinta/30 p-12 text-center">
           <div className="max-w-sm">
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/5 border border-accent/15 text-accent">
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[2px] border border-tinta/30 text-tinta">
               {icon}
             </div>
-            <h4 className="text-base font-black uppercase text-gray-800 tracking-tight">Próximamente {title.toLowerCase()}</h4>
-            <p className="text-xs text-gray-500 mt-2 leading-relaxed font-medium">
+            <h4 className="font-display text-base leading-tight font-extrabold uppercase text-tinta">Próximamente {title.toLowerCase()}</h4>
+            <p className="mt-2 text-xs leading-relaxed text-tinta-suave">
               Estamos catalogando el mejor material visual. ¡Muy pronto disponible!
             </p>
           </div>
@@ -183,10 +184,8 @@ export default function VisualsGalleryCarousel({
               <div
                 key={item.id}
                 onClick={() => onImageClick(index)}
-                className={`group relative aspect-[3/4] w-[260px] sm:w-[320px] shrink-0 snap-center overflow-hidden rounded-2xl bg-white border shadow-sm transition-all duration-500 hover:shadow-xl hover:-translate-y-1.5 cursor-pointer ${
-                  index === activeIndex
-                    ? "border-accent ring-1 ring-accent/20"
-                    : "border-gray-250/60"
+                className={`group relative aspect-[3/4] w-[260px] sm:w-[320px] shrink-0 snap-center cursor-pointer overflow-hidden border-b-[3px] bg-tinta/5 ${
+                  index === activeIndex ? "border-tinta" : "border-tinta/15"
                 }`}
               >
                 <Image
@@ -194,21 +193,21 @@ export default function VisualsGalleryCarousel({
                   alt={item.titulo || "Imagen de Garage Visuals"}
                   fill
                   sizes="(max-width: 640px) 260px, 320px"
-                  className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105"
+                  className="object-cover"
                 />
-                
-                {/* Gradiente sutil inferior con hover */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6 select-none">
-                  <span className="text-[10px] tracking-widest font-black uppercase text-accent mb-1.5">
+
+                {/* Velo inferior con datos al pasar el ratón */}
+                <div className="absolute inset-0 flex select-none flex-col justify-end bg-gradient-to-t from-[#050505]/90 via-[#050505]/30 to-transparent p-5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <span className={`${caption} mb-1.5 text-hueso/70`}>
                     {item.tipo.replace(/_/g, " ")}
                   </span>
                   {item.titulo?.trim() && (
-                    <h4 className="text-base sm:text-lg font-black uppercase italic text-white leading-tight tracking-tight">
+                    <h4 className="font-display text-base leading-tight font-extrabold uppercase text-hueso sm:text-lg">
                       {item.titulo}
                     </h4>
                   )}
                   {item.descripcion?.trim() && (
-                    <p className="text-xs text-gray-300 mt-2 line-clamp-2 leading-relaxed">
+                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-hueso/80">
                       {item.descripcion}
                     </p>
                   )}
@@ -235,8 +234,8 @@ export default function VisualsGalleryCarousel({
                 >
                   <span
                     aria-hidden="true"
-                    className={`block h-1.5 rounded-full transition-all duration-300 ${
-                      index === activeIndex ? "w-4 bg-accent" : "w-1.5 bg-gray-300"
+                    className={`block h-1.5 transition-all duration-300 ${
+                      index === activeIndex ? "w-4 bg-tinta" : "w-1.5 bg-tinta/30"
                     }`}
                   />
                 </button>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Camera, ChevronLeft, ChevronRight, X, Film, Library } from "lucide-react";
 import { VisualImage } from "@/app/actions/visuals";
 import VisualsGalleryCarousel from "./VisualsGalleryCarousel";
-import ScrollReveal from "@/components/ScrollReveal";
+import { container, eyebrow, titleH2, caption } from "@/components/site/styles";
 
 interface VisualsGalleryProps {
   imagenes: VisualImage[];
@@ -84,73 +84,60 @@ export default function VisualsGallery({ imagenes }: VisualsGalleryProps) {
   return (
     <>
       {/* 1. Categorías del Portfolio Visual */}
-      <section className="mx-auto max-w-6xl px-4 py-24 sm:px-6">
-        <ScrollReveal>
-          <div className="mb-20 text-center">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-xs font-black uppercase tracking-widest text-accent shadow-sm">
-              <Library className="w-3.5 h-3.5" /> Portafolio de Trabajos
-            </span>
-            <h2 className="text-4xl sm:text-5xl font-black uppercase italic tracking-tighter text-gray-950 mt-2">
-              Galería <span className="text-accent">Visual</span>
-            </h2>
-            <div className="mx-auto mt-4 h-1 w-20 bg-accent"></div>
-            <p className="mt-6 text-base sm:text-lg text-gray-600 font-medium max-w-2xl mx-auto leading-relaxed">
-              Sesiones, grabaciones y rodajes creados para artistas, marcas y proyectos.
-            </p>
-          </div>
-        </ScrollReveal>
+      <section className={container}>
+        <div className="mb-14 max-w-2xl">
+          <p className={`${eyebrow} text-tinta-suave`}>Portafolio de trabajos</p>
+          <h2 className={`${titleH2} mt-3 text-tinta`}>Galería visual</h2>
+          <p className="mt-5 text-base leading-relaxed text-tinta-suave">
+            Sesiones, grabaciones y rodajes creados para artistas, marcas y proyectos.
+          </p>
+        </div>
 
         {/* Renderizado de Categorías mediante Carrusel */}
-        <ScrollReveal delay={0.1}>
-          <VisualsGalleryCarousel
-            title="Sesiones de fotos"
-            description="Retratos, books y contenido visual editorial para artistas y marcas."
-            images={fotos}
-            autoScrollInterval={2500}
-            onImageClick={(index) => openLightbox("fotos", index)}
-            isLightboxOpen={activeCategory !== null}
-            icon={<Camera className="w-4 h-4 text-accent" />}
-          />
-        </ScrollReveal>
+        <VisualsGalleryCarousel
+          title="Sesiones de fotos"
+          description="Retratos, books y contenido visual editorial para artistas y marcas."
+          images={fotos}
+          autoScrollInterval={2500}
+          onImageClick={(index) => openLightbox("fotos", index)}
+          isLightboxOpen={activeCategory !== null}
+          icon={<Camera className="h-4 w-4" />}
+        />
 
-        <ScrollReveal delay={0.2}>
-          <VisualsGalleryCarousel
-            title="Sesiones de grabación"
-            description="Momentos reales dentro del estudio, procesos creativos y el detrás de cámaras más exclusivo."
-            images={grabaciones}
-            autoScrollInterval={3000}
-            onImageClick={(index) => openLightbox("grabaciones", index)}
-            isLightboxOpen={activeCategory !== null}
-            icon={<Library className="w-4 h-4 text-accent" />}
-          />
-        </ScrollReveal>
+        <VisualsGalleryCarousel
+          title="Sesiones de grabación"
+          description="Momentos reales dentro del estudio, procesos creativos y el detrás de cámaras más exclusivo."
+          images={grabaciones}
+          autoScrollInterval={3000}
+          onImageClick={(index) => openLightbox("grabaciones", index)}
+          isLightboxOpen={activeCategory !== null}
+          icon={<Library className="h-4 w-4" />}
+        />
 
-        <ScrollReveal delay={0.3}>
-          <VisualsGalleryCarousel
-            title="Rodajes"
-            description="Videoclips musicales, piezas promocionales y producciones de video cinematográficas."
-            images={rodajes}
-            autoScrollInterval={3500}
-            onImageClick={(index) => openLightbox("rodajes", index)}
-            isLightboxOpen={activeCategory !== null}
-            icon={<Film className="w-4 h-4 text-accent" />}
-          />
-        </ScrollReveal>
+        <VisualsGalleryCarousel
+          title="Rodajes"
+          description="Videoclips musicales, piezas promocionales y producciones de video cinematográficas."
+          images={rodajes}
+          autoScrollInterval={3500}
+          onImageClick={(index) => openLightbox("rodajes", index)}
+          isLightboxOpen={activeCategory !== null}
+          icon={<Film className="h-4 w-4" />}
+        />
       </section>
 
       {/* 2. Lightbox / Modal de Imagen Ampliada */}
       {activeImage && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-xl p-4 sm:p-8 select-none transition-all duration-300"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#050505]/95 p-4 sm:p-8 select-none"
           onClick={closeLightbox}
         >
           {/* Botón de cerrar */}
           <button
             onClick={closeLightbox}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-white/5 text-white hover:bg-white/10 transition-colors border border-white/10 backdrop-blur-md"
+            className="absolute top-4 right-4 sm:top-6 sm:right-6 z-50 flex h-12 w-12 items-center justify-center rounded-[2px] border border-hueso text-hueso transition-colors hover:bg-hueso hover:text-[#050505]"
             aria-label="Cerrar galería"
           >
-            <X className="w-6 h-6 text-accent" />
+            <X className="h-6 w-6" />
           </button>
 
           {/* Navegación anterior (oculto si solo hay 1 imagen) */}
@@ -160,10 +147,10 @@ export default function VisualsGallery({ imagenes }: VisualsGalleryProps) {
                 e.stopPropagation();
                 handlePrev();
               }}
-              className="absolute left-4 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-white/5 text-white hover:bg-white/10 transition-colors border border-white/10 backdrop-blur-md"
+              className="absolute left-4 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-[2px] border border-hueso bg-[#050505]/70 text-hueso transition-colors hover:bg-hueso hover:text-[#050505]"
               aria-label="Imagen anterior"
             >
-              <ChevronLeft className="w-6 h-6 text-accent" />
+              <ChevronLeft className="h-6 w-6" />
             </button>
           )}
 
@@ -174,20 +161,20 @@ export default function VisualsGallery({ imagenes }: VisualsGalleryProps) {
                 e.stopPropagation();
                 handleNext();
               }}
-              className="absolute right-4 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-full bg-white/5 text-white hover:bg-white/10 transition-colors border border-white/10 backdrop-blur-md"
+              className="absolute right-4 top-1/2 -translate-y-1/2 z-40 flex h-12 w-12 items-center justify-center rounded-[2px] border border-hueso bg-[#050505]/70 text-hueso transition-colors hover:bg-hueso hover:text-[#050505]"
               aria-label="Imagen siguiente"
             >
-              <ChevronRight className="w-6 h-6 text-accent" />
+              <ChevronRight className="h-6 w-6" />
             </button>
           )}
 
           {/* Contenedor central de la imagen con la descripción */}
           <div
-            className="relative flex flex-col items-center justify-center max-w-5xl w-full h-full max-h-[85vh] transition-transform duration-300 scale-100"
+            className="relative flex flex-col items-center justify-center max-w-5xl w-full h-full max-h-[85vh]"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Imagen ampliada */}
-            <div className="relative flex h-[70vh] w-full flex-1 items-center justify-center overflow-hidden rounded-2xl bg-black/20 sm:h-[75vh]">
+            <div className="relative flex h-[70vh] w-full flex-1 items-center justify-center overflow-hidden sm:h-[75vh]">
               <Image
                 key={activeImage.id}
                 src={activeImage.url_imagen}
@@ -195,27 +182,27 @@ export default function VisualsGallery({ imagenes }: VisualsGalleryProps) {
                 fill
                 sizes="100vw"
                 priority
-                className="animate-fade-in rounded-2xl object-contain shadow-2xl"
+                className="object-contain"
               />
             </div>
 
             {/* Ficha editorial / Datos de la imagen al pie */}
             <div className="w-full text-center mt-6 px-4 max-w-3xl">
-              <span className="text-[10px] tracking-widest font-black uppercase text-accent bg-accent/10 border border-accent/20 px-3 py-1 rounded-full">
+              <span className={`${eyebrow} text-accent`}>
                 {activeImage.tipo.replace(/_/g, " ")}
               </span>
               {activeImage.titulo?.trim() && (
-                <h3 className="text-xl sm:text-2xl font-black uppercase italic text-white tracking-tight mt-3 leading-tight">
+                <h3 className="mt-3 font-display text-xl leading-tight font-extrabold uppercase text-hueso sm:text-2xl">
                   {activeImage.titulo}
                 </h3>
               )}
               {activeImage.descripcion?.trim() && (
-                <p className="text-sm text-gray-300 mt-2 font-medium leading-relaxed max-w-2xl mx-auto">
+                <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-hueso/80">
                   {activeImage.descripcion}
                 </p>
               )}
               {activeList.length > 1 && (
-                <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mt-4">
+                <p className={`${caption} mt-4 text-hueso/60`}>
                   Imagen {(activeImageIndex ?? 0) + 1} de {activeList.length}
                 </p>
               )}
