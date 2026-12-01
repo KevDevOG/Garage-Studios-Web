@@ -119,14 +119,17 @@ export default function VideoShowcase() {
                 }
               }}
               className="group cursor-pointer"
-              aria-label={`Reproducir videoclip ${work.title} de ${work.artist}`}
+              // Sin aria-label: el nombre accesible sale del pie visible más el
+              // texto oculto «reproducir videoclip», así coincide con lo que se ve
+              // (WCAG 2.5.3) aunque el pie se muestre en mayúsculas.
             >
               <div className="relative aspect-video w-full overflow-hidden border-b-[3px] border-accent bg-[#121212]">
                 {/* Fallback de imagen usando img estándar (muy seguro para URLs cruzadas de YouTube) */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={work.thumbnail}
-                  alt={work.title}
+                  // Decorativa: el título ya está en el pie de la tarjeta.
+                  alt=""
                   className="absolute inset-0 h-full w-full object-cover"
                   onError={(e) => {
                     // Fallback a hqdefault si maxresdefault no carga
@@ -150,7 +153,9 @@ export default function VideoShowcase() {
 
               {/* Pie de miniatura */}
               <p className={`${caption} mt-3 text-hueso`}>{work.title}</p>
-              <p className={`${caption} mt-1 text-hueso/60`}>{work.artist} / Videoclip</p>
+              <p className={`${caption} mt-1 text-hueso/60`}>
+                {work.artist} / Videoclip<span className="sr-only">: reproducir videoclip</span>
+              </p>
             </div>
           ))}
         </div>
