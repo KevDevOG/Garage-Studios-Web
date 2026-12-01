@@ -71,7 +71,7 @@ export default function Navbar() {
 
           <Link
             href="/visuals"
-            className="group flex h-11 items-center justify-center gap-2 overflow-visible rounded-xl border border-white/10 bg-white/[0.04] px-3 transition-all duration-300 ease-out hover:border-amber-400/40 hover:bg-white/[0.07] hover:shadow-[0_0_18px_rgba(245,158,11,0.12)] sm:h-12 sm:gap-3 sm:px-4.5 md:h-14"
+            className="group flex h-11 items-center justify-center gap-2 overflow-visible rounded-[2px] border border-white/15 bg-white/[0.04] px-3 transition-colors duration-200 hover:border-accent/60 hover:bg-white/[0.07] sm:h-12 sm:gap-3 sm:px-4.5 md:h-14"
             onClick={scrollTopIfSame("/visuals")}
             aria-label="Garage Visuals: fotografía y videoclips"
             aria-current={isActive("/visuals") ? "page" : undefined}
@@ -110,7 +110,7 @@ export default function Navbar() {
           <Link
             href="/reservas"
             aria-current={isActive("/reservas") ? "page" : undefined}
-            className="rounded-lg bg-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-black transition-all hover:bg-accent-hover motion-safe:hover:scale-105"
+            className="rounded-[2px] bg-accent px-6 py-3 text-sm font-black uppercase tracking-widest text-black transition-colors hover:bg-ambar-hover"
           >
             Reservar
           </Link>
@@ -155,7 +155,7 @@ export default function Navbar() {
           <Link
             href="/reservas"
             onClick={() => setMenuOpen(false)}
-            className="mt-2 block rounded-lg bg-accent px-4 py-3 text-center text-sm font-black uppercase tracking-widest text-black transition-colors hover:bg-accent-hover"
+            className="mt-2 block rounded-[2px] bg-accent px-4 py-3 text-center text-sm font-black uppercase tracking-widest text-black transition-colors hover:bg-ambar-hover"
           >
             Reservar
           </Link>

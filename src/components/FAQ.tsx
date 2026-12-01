@@ -1,16 +1,27 @@
-"use client";
-
-import { useState } from "react";
+import type { ReactNode } from "react";
+import { STUDIO_CONTACT } from "@/lib/studio-info";
 
 interface FAQItem {
   question: string;
-  answer: string;
+  answer: ReactNode;
 }
+
+const inlineLink = "font-semibold text-hueso underline underline-offset-4 hover:text-accent";
 
 const FAQS: FAQItem[] = [
   {
     question: "¿Cómo puedo reservar una sesión?",
-    answer: "Es muy sencillo. Puedes usar el formulario de reserva en esta web, escribirnos por WhatsApp o enviarnos un mensaje directo por Instagram. Una vez recibamos tu solicitud, revisaremos la disponibilidad del estudio y te confirmaremos la fecha y hora lo antes posible."
+    answer: (
+      <>
+        Es muy sencillo. Puedes usar el formulario de reserva en esta web,{" "}
+        <a href={STUDIO_CONTACT.whatsappHref} target="_blank" rel="noopener noreferrer" className={inlineLink}>
+          escribirnos por WhatsApp al {STUDIO_CONTACT.phoneDisplay}
+          <span className="sr-only"> (se abre en otra pestaña)</span>
+        </a>{" "}
+        o enviarnos un mensaje directo por Instagram. Una vez recibamos tu solicitud, revisaremos la disponibilidad del
+        estudio y te confirmaremos la fecha y hora lo antes posible.
+      </>
+    ),
   },
   {
     question: "¿Tengo que pagar antes de ir al estudio?",
@@ -42,64 +53,45 @@ const FAQS: FAQItem[] = [
   }
 ];
 
+/**
+ * «Antes de venir»: preguntas frecuentes con <details> nativos (funcionan sin
+ * JavaScript y con teclado). id="preguntas" es un ancla nueva de la portada.
+ */
 export default function FAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(null);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
   return (
-    <section className="border-t border-card-border bg-gradient-to-b from-transparent to-card-bg/20">
-      <div className="mx-auto max-w-4xl px-4 py-24 sm:px-6">
-        <div className="mb-16 text-center animate-fade-in">
-          <h2 className="text-3xl font-black uppercase italic tracking-tighter sm:text-4xl">
-            Preguntas <span className="text-accent">frecuentes</span>
-          </h2>
-          <div className="mx-auto mt-4 h-1 w-20 bg-accent"></div>
-          <p className="mt-6 text-lg font-medium text-muted">
-            Resolvemos tus dudas antes de empezar a trabajar juntos.
-          </p>
+    <section id="preguntas" aria-labelledby="preguntas-title" className="gs-faq scroll-mt-24 border-t border-filete bg-[#050505]">
+      <div className="mx-auto grid max-w-[1320px] gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:gap-6 lg:py-24">
+        <div className="lg:col-span-4">
+          <div className="lg:sticky lg:top-28">
+            <p className="font-mono text-xs uppercase tracking-[0.08em] text-accent">Preguntas frecuentes</p>
+            <h2 id="preguntas-title" className="mt-3 font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] font-extrabold uppercase text-hueso">
+              Antes de venir
+            </h2>
+          </div>
         </div>
 
-        <div className="space-y-4">
-          {FAQS.map((faq, index) => (
-            <div 
-              key={index}
-              className="overflow-hidden rounded-xl border border-card-border bg-card-bg transition-all hover:border-accent/30"
-            >
-              <button
-                onClick={() => toggleFAQ(index)}
-                className="flex w-full items-center justify-between p-6 text-left"
-              >
-                <span className="text-sm font-black uppercase italic tracking-widest text-white sm:text-base">
-                  {faq.question}
-                </span>
-                <span className={`ml-4 text-accent transition-transform duration-300 ${openIndex === index ? 'rotate-180' : ''}`}>
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </span>
-              </button>
-              
-              <div 
-                className={`transition-all duration-300 ease-in-out ${
-                  openIndex === index ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-                }`}
-              >
-                <div className="border-t border-card-border p-6 pt-0 text-sm font-medium leading-relaxed text-gray-400">
-                  <div className="pt-6">
-                    {faq.answer}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+        <div className="lg:col-span-7 lg:col-start-6">
+          <div className="border-t border-filete">
+            {FAQS.map((faq) => (
+              <details key={faq.question} className="group border-b border-filete">
+                <summary className="flex min-h-14 cursor-pointer items-center justify-between gap-4 py-4 text-left text-base font-semibold text-hueso transition-colors hover:text-accent">
+                  <span>{faq.question}</span>
+                  <span className="font-mono text-xl text-accent" aria-hidden="true">
+                    <span className="gs-faq-sign-closed">+</span>
+                    <span className="gs-faq-sign-open">−</span>
+                  </span>
+                </summary>
+                <div className="pb-6 text-base leading-relaxed text-hueso/85">{faq.answer}</div>
+              </details>
+            ))}
+          </div>
 
-        <div className="mt-12 text-center">
-          <p className="text-sm text-muted">
-            ¿No encuentras lo que buscas? <a href="#contacto" className="font-bold text-accent hover:underline">Escríbenos directamente</a>.
+          <p className="mt-8 text-sm text-muted">
+            ¿No encuentras lo que buscas?{" "}
+            <a href="#contacto" className="font-semibold text-accent underline-offset-4 hover:underline">
+              Escríbenos directamente
+            </a>
+            .
           </p>
         </div>
       </div>

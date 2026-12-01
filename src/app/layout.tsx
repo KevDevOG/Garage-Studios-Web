@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, Big_Shoulders, JetBrains_Mono } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PublicChrome from "@/components/PublicChrome";
@@ -7,12 +7,36 @@ import { Toaster } from "sonner";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { STUDIO_CONTACT, openingHoursJsonLd } from "@/lib/studio-info";
 
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
+// Sistema tipográfico de la web pública (ver docs/DESIGN-portada.md):
+// - Archivo: lectura (sustituye a Inter).
+// - Big Shoulders: titulares condensados en mayúsculas.
+// - JetBrains Mono: datos, etiquetas, precios y pies de foto.
+const archivo = Archivo({
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-body",
   display: "swap",
+});
+
+const bigShoulders = Big_Shoulders({
+  subsets: ["latin", "latin-ext"],
+  weight: "800",
+  variable: "--font-gs-display",
+  display: "swap",
+  // Next no tiene métricas de sustitución para Big Shoulders: respaldo
+  // condensado del sistema para que el cambio de fuente apenas mueva el texto.
+  adjustFontFallback: false,
+  fallback: ["Arial Narrow", "Bahnschrift", "Impact", "sans-serif"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "700"],
+  variable: "--font-gs-mono",
+  display: "swap",
+  // Solo etiquetas y datos: no compite por la precarga con la fuente del h1.
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -99,45 +123,21 @@ export default function RootLayout({
       latitude: 28.1097266,
       longitude: -15.4543178
     },
-    hasMap: "https://maps.app.goo.gl/heSYXrycMkAFsBoCA",
+    hasMap: STUDIO_CONTACT.mapsUrl,
     telephone: "+34 661 65 26 38",
-    email: "garagestudioslp@gmail.com",
+    email: STUDIO_CONTACT.email,
     url: "https://garagestudios.es",
     priceRange: "$$",
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday"
-        ],
-        opens: "16:00",
-        closes: "22:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Saturday",
-        opens: "10:00",
-        closes: "00:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: "Sunday",
-        opens: "15:00",
-        closes: "22:00"
-      }
-    ],
-    sameAs: [
-      "https://www.instagram.com/gstudios_lp/",
-      "https://www.tiktok.com/@garage_studios"
-    ]
+    // Generado desde STUDIO_HOURS: el mismo horario que usa el motor de reservas.
+    openingHoursSpecification: openingHoursJsonLd(),
+    sameAs: [STUDIO_CONTACT.instagram.url, STUDIO_CONTACT.tiktok.url],
   };
 
   return (
-    <html lang="es" className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang="es"
+      className={`${archivo.variable} ${bigShoulders.variable} ${jetbrainsMono.variable} h-full antialiased`}
+    >
       <head>
         <script
           type="application/ld+json"

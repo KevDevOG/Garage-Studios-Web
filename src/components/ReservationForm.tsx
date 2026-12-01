@@ -242,7 +242,7 @@ export default function ReservationForm({ servicesList }: ReservationFormProps) 
             href="https://wa.me/34661652638"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-[#25D366] px-6 py-2.5 text-sm font-semibold text-white transition-all hover:bg-[#128C7E] hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center rounded-lg bg-[#25D366] px-6 py-2.5 text-sm font-semibold text-[#050505] transition-all hover:bg-[#128C7E] hover:-translate-y-0.5"
           >
             Hablar por WhatsApp
           </a>

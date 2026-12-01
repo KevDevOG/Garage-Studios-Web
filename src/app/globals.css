@@ -19,9 +19,26 @@
 
   --radius-card: 0.75rem;
   --shadow-glow: 0 0 30px rgba(245, 158, 11, 0.35);
+
+  /* Portada «Sesión en curso» (docs/DESIGN-portada.md) */
+  --hueso: #ede6d6;        /* segunda tinta: texto sobre negro y papel de la hoja */
+  --tinta: #111111;        /* texto sobre hueso y sobre claro */
+  --tinta-suave: #5a5448;  /* texto secundario sobre hueso (≥ 6:1) */
+  --filete: #2a2a2a;       /* filetes de 1 px */
+  --ambar-hover: #fbb124;  /* hover del botón primario (más claro) */
+  --visuals-bg: #fafafa;
 }
 
 @theme inline {
+  /* --font-gs-* las define next/font en <html> (layout.tsx). */
+  --font-display: var(--font-gs-display), "Arial Narrow", Impact, sans-serif;
+  --font-mono: var(--font-gs-mono), ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --color-hueso: var(--hueso);
+  --color-tinta: var(--tinta);
+  --color-tinta-suave: var(--tinta-suave);
+  --color-filete: var(--filete);
+  --color-ambar-hover: var(--ambar-hover);
+  --color-visuals-bg: var(--visuals-bg);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card-bg: var(--card-bg);
@@ -63,7 +80,7 @@
   --muted: #a3a6ab;
   --danger: #e8776c;
   --success: #58b89a;
-  font-family: var(--font-admin), var(--font-inter), "Inter", Arial, Helvetica, sans-serif;
+  font-family: var(--font-admin), var(--font-body), Arial, Helvetica, sans-serif;
   font-variant-numeric: tabular-nums;
   color: var(--color-gs-paper);
 }
@@ -107,7 +124,7 @@
 
 /* Títulos del panel: Archivo ligeramente expandida. */
 .gs-display {
-  font-family: var(--font-admin), var(--font-inter), sans-serif;
+  font-family: var(--font-admin), var(--font-body), sans-serif;
   font-stretch: 112%;
   letter-spacing: -0.015em;
 }
@@ -127,12 +144,21 @@ html {
   /* Reserva siempre el hueco de la barra de scroll: evita saltos de layout
      (CLS) cuando un overlay o modal bloquea el scroll en escritorio. */
   scrollbar-gutter: stable;
+  /* Que la cabecera fija no tape el elemento enfocado o el ancla de destino. */
+  scroll-padding-top: 6rem;
+}
+
+/* En móvil la portada tiene además una barra de reserva fija abajo. */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-bottom: 5rem;
+  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), "Inter", Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -143,6 +169,12 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 0.25rem;
+}
+
+/* Sobre papel hueso y sobre el claro de Visuals el ámbar no llega a 3:1:
+   el anillo de foco pasa a tinta #111. */
+:where(.bg-hueso, .bg-visuals-bg) :where(a, button, [role="button"], input, select, textarea, summary, [tabindex]):focus-visible {
+  outline-color: var(--tinta);
 }
 
 /* Enlace "saltar al contenido" (oculto hasta recibir foco) */
@@ -291,6 +323,55 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .delay-100 { animation-delay: 100ms; }
 .delay-200 { animation-delay: 200ms; }
 .delay-300 { animation-delay: 300ms; }
+
+/* ── Portada: rayos ligeros (sustituyen al vídeo rayos.webm) ──
+   Haces finos ámbar a muy baja opacidad, solo CSS y detrás del texto. Se
+   mueven únicamente con prefers-reduced-motion: no-preference; si no, quedan
+   quietos. */
+.gs-rays {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.gs-rays > span {
+  position: absolute;
+  top: -20%;
+  height: 140%;
+  width: 2px;
+  background: linear-gradient(180deg, transparent 0%, rgba(245, 158, 11, 0.1) 45%, transparent 100%);
+  transform: rotate(18deg);
+  opacity: 0.8;
+}
+.gs-rays > span:nth-child(1) { left: 12%; }
+.gs-rays > span:nth-child(2) { left: 31%; width: 1px; }
+.gs-rays > span:nth-child(3) { left: 54%; }
+.gs-rays > span:nth-child(4) { left: 73%; width: 1px; }
+.gs-rays > span:nth-child(5) { left: 90%; }
+
+@media (max-width: 767px) {
+  .gs-rays > span:nth-child(2),
+  .gs-rays > span:nth-child(4) { display: none; }
+}
+
+@keyframes gsRayDrift {
+  0%, 100% { opacity: 0.35; translate: 0 0; }
+  50% { opacity: 0.9; translate: 24px 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gs-rays > span { animation: gsRayDrift 14s ease-in-out infinite; }
+  .gs-rays > span:nth-child(2) { animation-delay: -3s; }
+  .gs-rays > span:nth-child(3) { animation-delay: -6s; }
+  .gs-rays > span:nth-child(4) { animation-delay: -9s; }
+  .gs-rays > span:nth-child(5) { animation-delay: -11s; }
+}
+
+/* FAQ con <details>: sin el triángulo nativo; el signo +/− lo pinta el marcado. */
+.gs-faq summary { list-style: none; }
+.gs-faq summary::-webkit-details-marker { display: none; }
+.gs-faq details[open] .gs-faq-sign-closed { display: none; }
+.gs-faq details:not([open]) .gs-faq-sign-open { display: none; }
 
 /* ── Movimiento reducido: sin animaciones ni desplazamientos ── */
 @media (prefers-reduced-motion: reduce) {
